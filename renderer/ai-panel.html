@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 10px; 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            overflow: hidden; 
+            background: transparent; 
+        }
+        
+        #ai-chat-container {
+            width: 100%; height: 95vh;
+            background: rgba(13, 13, 43, 0.95); 
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 16px; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+        }
+        
+        #ai-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 16px; background: rgba(99, 102, 241, 0.1);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+            -webkit-app-region: drag; /* Allow dragging the window */
+        }
+        #ai-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #e0e0ff; }
+        .ai-dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: ai-pulse 2s infinite; }
+        @keyframes ai-pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        
+        #ai-header-btns { display: flex; gap: 6px; -webkit-app-region: no-drag; }
+        #ai-header-btns button {
+            width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px; color: #8888bb; cursor: pointer; transition: all 0.2s;
+        }
+        #ai-header-btns button:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        
+        #ai-messages {
+            flex: 1; overflow-y: auto; padding: 12px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        #ai-messages::-webkit-scrollbar { width: 4px; }
+        #ai-messages::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.2); border-radius: 2px; }
+        
+        .ai-msg { display: flex; gap: 8px; max-width: 90%; animation: ai-fadein 0.3s ease; }
+        @keyframes ai-fadein { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+        .ai-msg.ai-user { align-self: flex-end; flex-direction: row-reverse; }
+        .ai-msg-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+        .ai-msg-content {
+            padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; color: #e0e0ff;
+            word-wrap: break-word; white-space: pre-wrap;
+        }
+        .ai-bot .ai-msg-content { background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.15); }
+        .ai-user .ai-msg-content { background: linear-gradient(135deg, #6366f1, #a855f7); color: white; }
+        
+        .ai-typing { display: flex; gap: 4px; padding: 10px 14px; }
+        .ai-typing span { width: 6px; height: 6px; background: #6366f1; border-radius: 50%; animation: ai-bounce 1.4s infinite; }
+        .ai-typing span:nth-child(2) { animation-delay: 0.2s; }
+        .ai-typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes ai-bounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
+        
+        #ai-input-area {
+            display: flex; gap: 8px; padding: 12px;
+            border-top: 1px solid rgba(99, 102, 241, 0.15);
+            background: rgba(7, 7, 26, 0.8);
+        }
+        #ai-input {
+            flex: 1; padding: 10px 14px; background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.2); border-radius: 10px;
+            color: #e0e0ff; font-size: 13px; outline: none;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            transition: border-color 0.2s;
+        }
+        #ai-input:focus { border-color: #6366f1; }
+        #ai-input::placeholder { color: #5555aa; }
+        
+        #ai-scan-btn {
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 10px; color: #22c55e; cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+        }
+        #ai-scan-btn:hover { background: rgba(34, 197, 94, 0.25); transform: scale(1.05); }
+        
+        #ai-send-btn {
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #6366f1, #a855f7); border: none;
+            border-radius: 10px; color: white; cursor: pointer; transition: all 0.2s;
+        }
+        #ai-send-btn:hover { transform: scale(1.05); }
+        #ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        
+        #ai-bottom-bar {
+            display: flex; justify-content: space-between; padding: 6px 12px; background: rgba(7, 7, 26, 0.9);
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+        }
+        .action-btn {
+            display: flex; align-items: center; gap: 5px;
+            padding: 5px 10px; border-radius: 6px;
+            font-size: 11px; cursor: pointer; transition: all 0.2s;
+        }
+        #ai-lockdown-btn {
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); color: #f87171;
+        }
+        #ai-lockdown-btn:hover { background: rgba(239, 68, 68, 0.2); }
+    </style>
+</head>
+<body>
+    <div id="ai-chat-container">
+        <div id="ai-header">
+            <div id="ai-title">
+                <span class="ai-dot"></span>
+                Gemma AI Assistant
+            </div>
+            <div id="ai-header-btns">
+                
+                <button id="ai-settings-btn" title="Settings (Ganti Model/API)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+                </button>
+                <button id="ai-clear-btn" title="Clear chat">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                </button>
+                <button id="ai-close-btn" title="Tutup Panel (Ctrl+Shift+A)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="ai-settings-panel" style="display: none; padding: 12px; background: rgba(7, 7, 26, 0.95); border-bottom: 1px solid rgba(99, 102, 241, 0.3); font-size: 12px; color: #ccc;">
+            <div style="margin-bottom: 8px;">
+                <label style="display:inline-block; width: 60px;">Engine:</label>
+                <select id="setting-engine" style="background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 4px; width: calc(100% - 65px); outline: none;">
+                    <option value="ollama-qwen7b">Local: Qwen 2.5 (7B) - Cerdas</option>
+                    <option value="ollama-gemma2">Local: Gemma 2 (9B) - Cerdas</option>
+                    <option value="groq-llama3-70b" style="color: #6366f1;">🌐 Groq API: Llama 3.3 (70B) - Dewa</option>
+                    <option value="groq-llama3-8b" style="color: #6366f1;">🌐 Groq API: Llama 3.1 (8B) - Cepat</option>
+                </select>
+            </div>
+            <div id="setting-key-container" style="display: none; margin-bottom: 8px;">
+                <label style="display:inline-block; width: 60px;">API Key:</label>
+                <input type="password" id="setting-api-key" value="" placeholder="gsk_..." style="background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 4px; width: calc(100% - 75px); outline: none;">
+            </div>
+            <div style="display:flex; justify-content: flex-end; gap: 8px; margin-top: 10px;">
+                <button id="setting-save-btn" style="background: #22c55e; border: none; color: white; padding: 5px 12px; border-radius: 4px; cursor: pointer; transition: 0.2s;">Save</button>
+            </div>
+        </div>
+        <div id="ai-messages">
+            <div class="ai-msg ai-bot">
+                <span class="ai-msg-icon">🤖</span>
+                <div class="ai-msg-content">Halo! Saya Gemma AI. Ketik pertanyaan dan saya akan bantu jawab. Semua diproses <b>offline di laptop kamu</b>.<br><br><i>Tips: Pindahkan (drag) panel ini dengan menggeser baris judulnya!</i></div>
+            </div>
+        </div>
+        <div id="ai-input-area">
+            <button id="ai-scan-btn" title="Baca soal di layar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5"/><path d="M17 2h5v5"/><path d="M22 17v5h-5"/><path d="M7 22H2v-5"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+            </button>
+            <input type="text" id="ai-input" placeholder="Tanya sesuatu..." autocomplete="off" spellcheck="false"/>
+            <button id="ai-send-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </div>
+        <div id="ai-bottom-bar">
+            <button id="ai-lockdown-btn" class="action-btn" title="Lockdown Mode (Ctrl+Shift+L)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                <span>Escape Lockdown</span>
+            </button>
+            <div style="font-size:10px; color:#555; align-self:center;">Ctrl+Shift+A to toggle</div>
+        </div>
+    </div>
+    <script src="ai-overlay.js"></script>
+</body>
+</html>

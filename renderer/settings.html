@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Exam Browser Mod</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="settings-container">
+        <div class="bg-grid"></div>
+
+        <h2 class="settings-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Settings
+        </h2>
+
+        <!-- Display Settings -->
+        <div class="settings-group">
+            <div class="settings-group-title">Tampilan</div>
+            
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Dark Mode</div>
+                    <div class="setting-desc">Paksa mode gelap pada website ujian</div>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="darkModeToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Support Zoom</div>
+                    <div class="setting-desc">Aktifkan Ctrl+/- untuk zoom website</div>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="zoomToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- User Agent Settings -->
+        <div class="settings-group">
+            <div class="settings-group-title">User Agent</div>
+            <div class="setting-label" style="margin-bottom: 4px;">Custom User Agent</div>
+            <div class="setting-desc" style="margin-bottom: 12px;">String yang dikirim ke server ujian untuk identifikasi browser</div>
+            
+            <div class="ua-input-group">
+                <input type="text" id="userAgentInput" class="ua-input" placeholder="User Agent string..." spellcheck="false">
+                <div class="btn-row">
+                    <button class="btn btn-primary btn-sm" id="saveUaBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Simpan
+                    </button>
+                    <button class="btn btn-reset btn-sm" id="resetUaBtn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                        Reset ke SEB Default
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">Tersimpan!</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const zoomToggle = document.getElementById('zoomToggle');
+            const userAgentInput = document.getElementById('userAgentInput');
+            const saveUaBtn = document.getElementById('saveUaBtn');
+            const resetUaBtn = document.getElementById('resetUaBtn');
+            const toast = document.getElementById('toast');
+
+            // Load current settings
+            const settings = await window.examAPI.getSettings();
+            darkModeToggle.checked = settings.darkMode || false;
+            zoomToggle.checked = settings.supportZoom !== false;
+            userAgentInput.value = settings.userAgent || '';
+
+            function showToast(msg) {
+                toast.textContent = msg || 'Tersimpan!';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            }
+
+            async function save() {
+                const current = await window.examAPI.getSettings();
+                current.darkMode = darkModeToggle.checked;
+                current.supportZoom = zoomToggle.checked;
+                current.userAgent = userAgentInput.value;
+                await window.examAPI.saveSettings(current);
+            }
+
+            darkModeToggle.addEventListener('change', async () => {
+                await save();
+                showToast('Dark Mode ' + (darkModeToggle.checked ? 'aktif' : 'nonaktif'));
+            });
+
+            zoomToggle.addEventListener('change', async () => {
+                await save();
+                showToast('Zoom ' + (zoomToggle.checked ? 'aktif' : 'nonaktif'));
+            });
+
+            saveUaBtn.addEventListener('click', async () => {
+                await save();
+                showToast('User Agent tersimpan!');
+            });
+
+            resetUaBtn.addEventListener('click', async () => {
+                const defaultUA = await window.examAPI.getSebUserAgent();
+                userAgentInput.value = defaultUA;
+                await save();
+                showToast('User Agent di-reset ke SEB default');
+            });
+        });
+    </script>
+</body>
+</html>

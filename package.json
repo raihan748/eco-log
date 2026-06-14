@@ -1,0 +1,53 @@
+{
+  "name": "exam-browser-mod",
+  "version": "1.0.0",
+  "description": "Exam Browser Mod - SEB-compatible exam browser without restrictions",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --dir",
+    "build-exe": "electron-builder --win"
+  },
+  "author": "ExamMod",
+  "license": "MIT",
+  "build": {
+    "appId": "com.exammod.browser",
+    "productName": "Exam Browser Mod",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": null
+    },
+    "portable": {
+      "artifactName": "ExamBrowserMod.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "preload-exam.js",
+      "inject.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^26.15.0",
+    "eslint": "^10.4.1"
+  },
+  "dependencies": {
+    "@certible/seb-node": "^3.0.0",
+    "electron-localshortcut": "^3.2.1",
+    "plist": "^3.0.2"
+  }
+}
