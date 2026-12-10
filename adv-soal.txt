@@ -1,0 +1,213 @@
+Indikator 1: Menganalisis peristiwa sehari-hari yang melibatkan dua kondisi gaya berbeda untuk menentukan total usaha
+
+1. Seorang playmaker basket sedang melakukan penetrasi (drive) ke arah ring. Ia memberikan gaya dorong ke depan sebesar 350 N. Saat bersamaan, seorang pemain bertahan lawan mencoba menahannya dengan gaya 200 N dari arah depan. Sepatu sang playmaker menghasilkan gaya gesek statis maksimum 180 N dengan lantai lapangan, namun karena ia terus bergerak maju, gaya gesek kinetik yang bekerja adalah 100 N melawan arah geraknya. Jika ia berhasil menerobos sejauh 2,5 meter sebelum melompat, berapakah total usaha mekanik resultan yang bekerja pada sistem tubuhnya selama pergerakan mendatar tersebut?
+A. 125 Joule
+B. 375 Joule
+C. 500 Joule
+D. 875 Joule
+
+2. Saat melakukan setup server untuk jaringan lokal, sebuah rak server bermassa 150 kg harus didorong melintasi ruang khusus. Teknisi A mendorong dari belakang dengan gaya 400 N sejajar lantai, sementara teknisi B menarik dari depan menggunakan tali bersudut kemiringan tertentu yang menghasilkan komponen gaya horizontal 250 N. Lantai ruang server memiliki koefisien gesekan yang menghasilkan gaya hambat konstan 300 N. Jika usaha total resultan pada rak server setelah berpindah sejauh 4 meter bernilai 1.400 Joule, manakah analisis yang paling tepat mengenai kondisi tersebut?
+A. Usaha yang dilakukan oleh gaya gesek bernilai positif dan menambah energi kinetik rak.
+B. Gaya tarik teknisi B sama sekali tidak memberikan kontribusi pada usaha horizontal karena sudut kemiringan tali.
+C. Usaha yang dilakukan semata-mata oleh teknisi A bernilai 1.600 Joule, mengabaikan gaya lainnya.
+D. Resultan gaya yang menggerakkan rak tersebut adalah 350 N searah dengan perpindahan.
+
+Indikator 2: Contoh usaha dalam kehidupan
+
+3. Dalam pertandingan bulu tangkis yang intens, perhatikan runtutan gerakan seorang atlet berikut:
+(1) Melakukan lompatan vertikal (jump smash) dengan menolak lantai menggunakan kekuatan penuh.
+(2) Mengayunkan raket hingga membentur shuttlecock dengan kecepatan tinggi di udara.
+(3) Mendarat kembali di posisi awal dengan lutut menekuk untuk meredam gaya gravitasi.
+(4) Menahan napas dan posisi kuda-kuda statis selama 3 detik untuk mengantisipasi balasan (return) dari lawan.
+Berdasarkan tinjauan murni Hukum Fisika tentang usaha dan energi mekanik total terhadap pusat massa atlet, fase manakah yang merepresentasikan usaha mekanik bernilai nol?
+A. (1) dan (2)
+B. (3) saja
+C. (4) saja
+D. (2) dan (4)
+
+4. (Pilihan Ganda Kompleks) Pilihlah dua pernyataan yang secara fisika mendeskripsikan kondisi "Usaha Negatif" yang secara aktif dilakukan oleh objek atau sistem!
+A. Sistem pendingin (cooling fan) pada komputer server berputar konstan membuang hawa panas ke luar casing.
+B. Rem cakram pada roda sepeda bergesekan dengan kanvas rem, memperlambat laju sepeda yang sedang menuruni bukit.
+C. Otot trisep seorang lifter menahan pelan-pelan barbel yang sedang diturunkan dari atas dada menuju lantai.
+D. Seorang siswa berjalan lurus beraturan membawa tas ransel melintasi koridor sekolah di Gowa menuju kelasnya.
+
+Indikator 3: Konsep usaha berdasarkan perpindahan total
+
+5. Sebuah drone pengantar paket yang diprogram meluncur dari titik kordinat pusat (0,0). Drone terbang ke utara sejauh 40 meter dengan gaya dorong baling-baling 50 N, lalu berbelok mendadak ke timur sejauh 30 meter dengan gaya yang sama akibat hambatan angin yang konstan. Setelah paket dijatuhkan, drone kembali ditarik oleh sistem navigasi otomatis langsung menuju titik (0,0) secara diagonal dengan gaya 60 N. Jika dianalisis dari fase terbang awal hingga kembali ke titik asal, pernyataan mana yang paling akurat mengenai usaha vektor (W = F . s)?
+A. Usaha total adalah besaran skalar yang dihasilkan dari perkalian gaya konstan 50 N dengan total jarak tempuh 120 meter.
+B. Usaha total pada seluruh rangkaian perjalanan tersebut bernilai nol karena titik awal dan titik akhir perpindahannya sama.
+C. Usaha saat terbang ke utara dan ke timur tidak bisa dijumlahkan karena memiliki sumbu vektor yang berbeda secara fundamental.
+D. Penerbangan diagonal pulang menghasilkan usaha mekanik yang paling besar karena melawan gravitasi bumi.
+
+6. Seseorang memindahkan kotak arsip di dalam perpustakaan. Ia mendorong kotak sejauh 8 meter ke depan dengan gaya 60 N, menyadari ia salah lorong, ia mundur sejauh 3 meter menarik kotak tersebut dengan gaya 40 N. Berapakah usaha total aktual yang diterima kotak arsip berdasarkan resultan perpindahan akhirnya (asumsikan lantai sangat licin)?
+A. 600 Joule
+B. 480 Joule
+C. 360 Joule
+D. 280 Joule
+
+Indikator 4: Evaluasi Pemanfaatan Energi Potensial
+
+7. Sebuah sistem Pembangkit Listrik Tenaga Mikrohidro (PLTMH) dibangun di aliran sungai pegunungan. Insinyur menemukan bahwa meskipun debit air yang mengalir sangat masif, turbin tidak menghasilkan daya listrik yang optimal. Setelah dievaluasi, mereka memutuskan untuk memindahkan turbin jauh lebih ke bawah lembah dan mengalirkan air melalui pipa pesat (penstock) yang sangat curam. Analisis fisika fundamental yang membenarkan keputusan insinyur tersebut adalah...
+A. Pipa pesat memperbesar volume air yang tiba-tiba, sehingga energi kinetiknya berlipat ganda melebihi massa airnya.
+B. Penurunan turbin memperbesar perbedaan elevasi (h), sehingga mengonversi Energi Potensial Gravitasi secara maksimal menjadi Energi Kinetik aliran yang menghantam sudu turbin.
+C. Tekanan atmosfer di lembah lebih rendah, sehingga air dapat bergerak tanpa hambatan gaya gesek udara di dalam pipa.
+D. Elevasi yang lebih rendah mengubah massa jenis air sehingga momentum sudut pada turbin menjadi lebih tinggi secara eksponensial.
+
+8. Sebuah bola pejal bermassa 0,5 kg dijatuhkan dari atap gedung setinggi 20 meter. Pada ketinggian 5 meter dari tanah, bola tersebut menabrak kanopi lentur yang menyerap 30% dari energi mekaniknya saat itu, lalu bola terus jatuh menembusnya. Dengan asumsi percepatan gravitasi 10 m/s², berapakah Energi Kinetik sisa bola sesaat sebelum menyentuh tanah?
+A. 25 Joule
+B. 45 Joule
+C. 75 Joule
+D. 95 Joule
+
+9. (Pilihan Ganda Kompleks) Konsep pelestarian energi mekanik terganggu dalam sistem nyata karena adanya gaya non-konservatif. Manakah dari fenomena berikut yang paling dominan mengubah energi potensial gravitasi menjadi bentuk energi selain energi kinetik makroskopis? (Pilih dua jawaban benar)
+A. Satelit yang mengorbit bumi pada ruang hampa udara.
+B. Gesekan antara lambung pesawat ulang alik dengan atmosfer saat proses re-entry (masuk kembali ke bumi).
+C. Bola basket yang dilepaskan dari ketinggian dan berulang kali memantul di lantai kayu hingga akhirnya berhenti.
+D. Ayunan bandul matematis sempurna di dalam ruang kedap udara tanpa gesekan poros.
+
+Indikator 5: Perubahan Energi
+
+10. Dalam skenario serangan "brute force" yang dilakukan secara beruntun, sebuah prosesor (CPU) komputer akan bekerja pada kapasitas 100% tanpa henti selama berjam-jam. Konsekuensinya, kipas pendingin berputar dengan RPM maksimum. Jika dianalisis dari sumber daya hingga komponen terkecil pada motherboard, urutan transformasi dan disipasi energi yang paling komprehensif adalah...
+A. Energi Listrik (PLN) -> Energi Kinetik (elektron) -> Energi Kalor (CPU) -> Energi Kinetik (putaran kipas) dan Energi Bunyi.
+B. Energi Kimia (silikon) -> Energi Listrik -> Energi Mekanik -> Energi Cahaya (LED).
+C. Energi Listrik -> Energi Potensial CPU -> Energi Kinetik Kipas -> Energi Bunyi mutlak.
+D. Energi Kalor (lingkungan) -> Energi Listrik (motherboard) -> Energi Kinetik (algoritma komputasi).
+
+11. Teknologi regenerative braking pada mobil listrik modern sangat efisien di daerah perkotaan yang sering macet. Ketika pedal rem diinjak, motor listrik beralih fungsi menjadi generator. Proses transformasi energi yang paling presisi menggambarkan efisiensi sistem ini adalah...
+A. Energi Mekanik (roda) diubah seluruhnya menjadi Energi Kalor (rem cakram) untuk menghentikan mobil secara instan.
+B. Energi Kinetik (gerak mobil) dikonversi oleh generator menjadi Energi Listrik yang disimpan kembali ke baterai, menyisakan sebagian kecil menjadi Energi Kalor akibat gesekan mekanis.
+C. Energi Listrik dari baterai terus disalurkan untuk menciptakan Energi Kinetik berlawanan arah sehingga mobil berhenti mutlak tanpa menghasilkan Kalor.
+D. Energi Potensial mobil ditekan oleh rem menjadi Energi Bunyi dan Mekanik pada poros roda, mengisi ulang baterai melalui induksi kimia.
+
+Indikator 6: Pesawat sederhana, Tuas
+
+12. Saat melakukan pukulan smash tajam dalam bulu tangkis, anatomi lengan pemain bertindak sebagai sistem tuas biologis yang sangat kompleks. Sendi bahu bertindak sebagai titik tumpu, otot trisep dan pektoralis memberikan gaya kuasa, sementara raket dan kok bertindak sebagai beban di ujung lintasan. Agar kecepatan ayunan (velocity) di ujung raket maksimal namun dengan tenaga otot yang lebih efisien, analisis biomekanik yang paling logis adalah...
+A. Memperpanjang pegangan (grip) raket hingga melebihi panjang lengan agar Lengan Kuasa melebihi Lengan Beban.
+B. Memperpendek Lengan Beban dengan memegang raket terlalu dekat dengan leher (cone) raket, sehingga Keuntungan Mekanis meningkat drastis di atas 1.
+C. Lengan manusia adalah tuas jenis ketiga dimana Lengan Beban selalu lebih panjang dari Lengan Kuasa; hal ini mengorbankan Keuntungan Mekanis gaya demi pelipatgandaan jarak dan kecepatan ayunan di ujung raket.
+D. Menggeser titik tumpu dari bahu langsung ke pergelangan tangan agar tuas berubah menjadi tuas jenis pertama yang ekuilibrium.
+
+13. Seorang pekerja menggunakan linggis sepanjang 1,5 meter untuk mengangkat bongkahan batu besar bermassa 120 kg (g = 10 m/s²). Ia menyelipkan 30 cm dari ujung linggis ke bawah batu dan meletakkan kayu kecil sebagai titik tumpu tepat di batas 30 cm tersebut. Jika gaya maksimal pekerja hanya 250 N, apakah ia mampu mengangkat batu tersebut?
+A. Ya, karena Keuntungan Mekanis (KM) tuas adalah 4, sehingga gaya yang dibutuhkan hanya 300 N, lebih kecil dari kemampuannya.
+B. Tidak, karena KM tuas adalah 4 (Lengan Kuasa 1,2 m / Lengan Beban 0,3 m), gaya minimal yang dibutuhkan adalah 300 N, sementara gayanya hanya 250 N.
+C. Ya, karena panjang total linggis mengkompensasi berat batu sehingga resultan gaya menjadi nol di titik tumpu.
+D. Tidak, karena linggis adalah tuas jenis ketiga yang tidak dirancang untuk mengangkat beban statis seberat itu.
+
+14. (Pilihan Ganda Kompleks) Perhatikan modifikasi alat-alat berbasis tuas berikut! 
+1) Menggunakan tang dengan gagang karet yang diperpanjang 10 cm untuk memotong kawat baja.
+2) Mendorong gerobak pasir beroda satu dengan memegang tuas gagangnya sedekat mungkin dengan bak pasir.
+3) Menggunakan stapler dengan menekan tepat di bagian engsel belakangnya.
+4) Mencabut paku menggunakan palu dengan menempatkan balok kayu tambahan setebal 5 cm di bawah kepala palu (sebagai tumpuan baru yang lebih dekat ke paku).
+Manakah dari tindakan di atas yang secara fisika akan MENGURANGI gaya kuasa yang harus dikeluarkan oleh manusia (memperbesar Keuntungan Mekanis)?
+A. 1 dan 4
+B. 2 dan 3
+C. 1 dan 2
+D. 3 dan 4
+
+Indikator 7: Getaran dan Gelombang
+
+15. Gelombang seismik dan gelombang tsunami memiliki perbedaan fundamental dalam medium dan transfer energinya. Gempa bumi megathrust di dasar laut memicu perpindahan kolom air raksasa. Berbeda dengan gelombang transversal air laut biasa yang amplitudonya cepat mereda, tsunami dapat melintasi samudra dengan kehilangan energi yang sangat minim. Berdasarkan konsep gelombang mekanik, mengapa tsunami sangat merusak saat mencapai pantai?
+A. Karena tsunami adalah gelombang longitudinal di dalam air yang tiba-tiba berubah menjadi gelombang elektromagnetik saat menyentuh daratan.
+B. Di laut dalam, panjang gelombang tsunami bisa mencapai ratusan kilometer dengan amplitudo kecil. Saat medium (kedalaman) menyusut di pantai, energi yang terkonservasi menekan panjang gelombang dan memaksa amplitudo (ketinggian air) naik secara eksponensial.
+C. Gelombang air laut memindahkan massanya di tengah samudra, sehingga tsunami secara literal mengangkut air dari pusat gempa sampai ke pantai pesisir kota.
+D. Gesekan antara air laut dan kerak bumi di pantai mempercepat rambatan gelombang hingga melebihi kecepatan suara, menciptakan daya hancur yang masif.
+
+16. Pada sebuah data center, sistem peringatan dini gempa (Earthquake Early Warning) mendeteksi anomali. Sensor membaca datangnya Gelombang Primer (P) yang bergetar sejajar arah rambatnya pada batuan granit dasar tanah. Empat detik kemudian, Gelombang Sekunder (S) terdeteksi. Evaluasi yang paling rasional untuk sistem mematikan hard disk secara darurat didasarkan pada fakta bahwa...
+A. Gelombang P adalah gelombang transversal perusak utama, sehingga 4 detik adalah waktu yang tersisa sebelum kehancuran.
+B. Gelombang S tidak merambat melalui inti luar bumi yang cair, sehingga tidak akan pernah mencapai data center.
+C. Gelombang P tiba lebih dulu karena merambat longitudinal dengan kompresi dan dilatasi batuan, memberikan "jeda emas" sebelum Gelombang S (transversal) yang lebih merusak mengguncang struktur secara lateral.
+D. Kedua gelombang memiliki frekuensi yang sama persis, perbedaan waktu tiba hanya disebabkan oleh interferensi gelombang atmosfer.
+
+Indikator 8: Hubungan Periode (T) dan Frekuensi (f)
+
+17. Di ruang server (server room), sistem pendinginan harus dijaga optimal. Kipas rack server yang sehat berputar dengan kecepatan 3.600 RPM (Revolusi per Menit). Karena adanya penumpukan debu, sebuah kipas mengalami malfungsi, menyebabkan frekuensinya turun sebesar 20 Hz dari kondisi normal. Berapakah nilai periode (T) getaran rotasi kipas tersebut pada kondisi malfungsi?
+A. 0,025 sekon
+B. 0,050 sekon
+C. 0,250 sekon
+D. 0,016 sekon
+
+18. Sebuah model seismograf analog menggunakan bandul raksasa (pendulum) yang digantung bebas untuk mencatat pergerakan tanah. Insinyur ingin seismograf ini lebih sensitif terhadap gempa tektonik berfrekuensi rendah (periode panjang). Modifikasi fisika apa yang paling krusial harus dilakukan pada sistem bandul tersebut agar periode ayunannya menjadi lebih lama?
+A. Menambah massa pemberat bandul menjadi tiga kali lipat agar inersianya menahan getaran cepat.
+B. Mengurangi panjang tali gantungan bandul agar bandul dapat berayun lebih ringkas dan merespons gelombang lebih lama.
+C. Memperpanjang tali gantungan bandul secara signifikan, karena periode pendulum berbanding lurus dengan akar kuadrat panjang talinya.
+D. Mengubah bentuk bandul menjadi lebih pipih untuk meminimalkan hambatan udara di ruang bawah tanah.
+
+19. Analisis sebuah grafik osiloskop yang menangkap transmisi sinyal data: Dalam interval waktu 0,01 sekon, terekam 5 siklus gelombang penuh yang terdiri dari rapatan dan renggangan berturut-turut. Jika medium transmisi diubah sehingga cepat rambat gelombang meningkat dua kali lipat dengan frekuensi sumber tetap, bagaimana perubahan grafik periode yang terbaca?
+A. Periode akan menjadi setengahnya, yaitu 0,001 sekon per gelombang.
+B. Periode tetap 0,002 sekon, namun panjang gelombang (lambda) pada representasi medium akan menjadi dua kali lipat lebih panjang.
+C. Periode akan berlipat ganda seiring dengan peningkatan cepat rambat.
+D. Jumlah siklus gelombang dalam 0,01 sekon akan berubah menjadi 10 siklus.
+
+Indikator 9: Pemantulan Bunyi yang Bermanfaat
+
+20. Kapal riset hidro-oseanografi melakukan pemetaan dasar laut Selat Makassar. Sonar menembakkan sinyal ultrasonik ke area laut dalam. Pulsa gema pertama kembali dalam waktu 1,5 detik (diduga merupakan kawanan ikan besar pelagis), dan pulsa gema kedua kembali dalam waktu 3,2 detik (dasar laut bersedimen lumpur). Jika asumsikan massa jenis dan salinitas laut menyebabkan cepat rambat bunyi di air tersebut adalah 1.520 m/s, berapakah jarak vertikal dari kawanan ikan ke dasar laut sedimen tersebut?
+A. 1.140 meter
+B. 1.292 meter
+C. 2.432 meter
+D. 3.572 meter
+
+21. Dalam inspeksi struktural pondasi beton sekolah yang retak setelah gempa, teknisi menggunakan perangkat Non-Destructive Testing (NDT) berbasis ultrasonik (Ultrasonic Pulse Velocity). Perangkat ini memancarkan bunyi frekuensi tinggi menembus beton. Jika beton tersebut memiliki rongga udara di dalamnya, fenomena fisika apa yang menjadi indikator kecacatan struktural tersebut di layar monitor NDT?
+A. Gelombang ultrasonik akan mengalami resonansi mematikan, sehingga layar monitor tidak menangkap pantulan apapun.
+B. Bunyi ultrasonik akan merambat jauh lebih cepat di udara daripada di beton pejal, sehingga waktu pantul akan lebih singkat.
+C. Terjadi perbedaan impedansi akustik yang drastis antara beton padat dan rongga udara, menyebabkan gelombang dipantulkan kembali lebih awal atau melemah drastis karena pemantulan/pembiasan parsial.
+D. Ultrasonik diubah menjadi audiosonik secara otomatis akibat gesekan dengan molekul gas di dalam rongga, menghasilkan bunyi bising yang dapat didengar teknisi.
+
+Indikator 10: Karakteristik Atom dan Molekul
+
+22. Material silikon (Si) semikonduktor dalam motherboard komputer tidak murni 100%. Untuk meningkatkan konduktivitas listriknya, silikon di-"doping" (disuntikkan) dengan sejumlah kecil atom fosfor (P). Fosfor memiliki 5 elektron valensi, sedangkan silikon memiliki 4. Berdasarkan struktur sub-atomiknya, ketika fosfor berikatan kovalen dengan atom silikon di sekitarnya, akan terbentuk...
+A. Molekul senyawa cair yang reaktif.
+B. Ion positif karena silikon akan menarik seluruh elektron fosfor ke dalam intinya.
+C. Struktur kristal tak beraturan akibat peleburan inti atom antara fosfor dan silikon.
+D. Elektron bebas ekstra dari fosfor yang tidak terikat dalam kisi kristal, yang kemudian bebas bergerak dan mengantarkan arus listrik (semikonduktor tipe-N).
+
+23. (Pilihan Ganda Kompleks) Perhatikan analisis spektrometri massa dari sebuah sampel air laut murni yang diambil dari perairan Sulawesi. Ditemukan molekul H2O yang sedikit lebih "berat" secara massa molekul relatif dibandingkan H2O standar. Pernyataan manakah yang secara ilmiah dapat menjelaskan anomali massa molekul air tersebut? (Pilih dua jawaban)
+A. Atom hidrogen dalam molekul air tersebut merupakan isotop Deuterium (^2H) yang memiliki satu neutron di intinya, berbeda dengan Protium hidrogen biasa yang tanpa neutron.
+B. Terjadi ionisasi masif akibat badai petir sehingga air kehilangan elektron valensinya dan massanya bertambah.
+C. Atom oksigen penyusunnya adalah isotop Oksigen-18 (^18O), yang memiliki 10 neutron, alih-alih isotop Oksigen-16 (^16O) yang umum.
+D. Molekul H2O menyerap atom karbon bebas dari udara laut dan mengubah ikatan kovalen tunggal menjadi ikatan kovalen rangkap tiga.
+
+24. Arkeolog menemukan artefak kayu kuno peninggalan Kerajaan Gowa. Untuk menentukan usianya, mereka mengukur rasio radioisotop Karbon-14 (^14C) terhadap Karbon-12 (^12C). Karbon-14 adalah isotop yang tidak stabil dan akan meluruh secara eksponensial. Mengapa Karbon-14 dapat meluruh sementara Karbon-12 stabil, jika ditinjau dari karakteristik inti atomnya?
+A. Karbon-14 memiliki 14 proton di intinya yang saling tolak menolak dengan gaya elektromagnetik yang tidak mampu diredam oleh neutron.
+B. Karbon-14 memiliki ketidakseimbangan energi inti karena jumlah neutronnya (8) melebihi rasio ideal terhadap jumlah protonnya (6), sehingga ia memancarkan radiasi beta untuk mencapai kestabilan.
+C. Karbon-12 memiliki kulit elektron terluar yang terisi penuh oleh gas mulia, sedangkan Karbon-14 memiliki ruang kosong di lintasan elektronnya.
+D. Ikatan molekul pada Karbon-14 sangat reaktif terhadap oksigen bebas, membuatnya terbakar lambat (meluruh) seiring waktu.
+
+Indikator 11: Struktur Bumi & Hidrosfer
+
+25. Sebuah sumur bor sedalam 45 meter di area dataran rendah kering tiba-tiba memancarkan air ke permukaan tanah tanpa memerlukan pompa listrik sama sekali. Fenomena aliran hidrosfer ini dapat terjadi dan diklasifikasikan sebagai aliran dari...
+A. Akuifer bebas (freatik) yang volumenya meningkat karena banjir rob.
+B. Lapisan akuifer tertekan (artesis) di mana air tanah terjebak di antara dua lapisan batuan impermeabel (kedap air) dan letak muka air tanah (recharge area) di hulu berada lebih tinggi dari posisi mulut sumur.
+C. Intrusi gletser mencair yang meresap melalui patahan kerak bumi mantel bawah.
+D. Sungai bawah tanah karst yang debit alirannya dipercepat oleh gaya coriolis rotasi bumi.
+
+26. Evapotranspirasi adalah kombinasi penguapan air dari badan air dan pelepasan uap air oleh vegetasi (transpirasi). Di area resapan yang dikonversi menjadi perumahan beton padat, evapotranspirasi menurun drastis sementara curah hujan (presipitasi) tetap tinggi. Analisis dampak berantai terhadap siklus hidrologi lokal yang paling komprehensif adalah...
+A. Volume air laut akan menyusut secara permanen karena air dari darat tidak sempat menguap membentuk awan hujan kembali.
+B. Lapisan ozon di atmosfer lokal menebal akibat uap air yang minim, memicu efek rumah kaca kebalikannya.
+C. Infiltrasi (peresapan) air ke dalam tanah sangat terhambat oleh lapisan kedap air buatan, menyebabkan defisit pengisian akuifer air tanah dan meningkatnya debit aliran permukaan (surface run-off) secara ekstrem berujung pada banjir bandang.
+D. Terjadi kondensasi prematur di atas atap perumahan sehingga hujan selalu turun di area tersebut tanpa henti.
+
+27. Palung Mariana terbentuk dari pertemuan Lempeng Pasifik dan Lempeng Filipina. Sementara itu, rangkaian pegunungan vulkanik aktif memanjang di kepulauan Indonesia. Keduanya dipicu oleh gaya pendorong utama di dalam bumi. Berdasarkan teori Tektonik Lempeng, karakteristik lapisan bumi manakah yang memfasilitasi pergerakan lempeng litosfer masif di atasnya?
+A. Kerak benua yang mengandung banyak gas metana dan uap air.
+B. Litosfer yang bersuhu melebihi 5000 derajat Celcius dalam fase gas memuai.
+C. Astenosfer yang berada tepat di bawah litosfer berwujud padat namun plastis (seperti aspal kental) dan terus mengalir karena arus konveksi panas dari inti luar.
+D. Inti dalam (inner core) bumi berputar dengan kecepatan yang lebih lambat dari mantel, menghasilkan gaya sentrifugal yang merobek kerak bumi.
+
+28. (Pilihan Ganda Kompleks) Siklus air tidak terdistribusi secara seragam di seluruh bumi. Manakah analisis di bawah ini yang BENAR menjelaskan distribusi kompartemen hidrosfer bumi? (Pilih dua jawaban)
+A. Gletser dan tudung es di kutub menyimpan porsi terbesar dari total air tawar (freshwater) di bumi, jauh lebih banyak dibandingkan air sungai dan danau gabungan.
+B. Lebih dari 97% seluruh air hidrosfer ada dalam wujud padat di permafrost dan es laut utara.
+C. Air tanah dangkal mengalir jauh lebih cepat daripada air permukaan (sungai) karena bebas dari hambatan angin atmosfer.
+D. Waktu tinggal (residence time) air di dalam tanah jauh lebih lama dibandingkan waktu tinggal embun di atmosfer.
+
+Indikator 12: Gempa Bumi
+
+29. Wilayah pesisir kota tertentu memiliki sedimen tanah aluvial (tanah endapan sungai/pasir jenuh air) yang sangat tebal. Saat gempa bumi megathrust berkekuatan Mw 7.8 melanda dengan durasi lebih dari 45 detik, getaran gempa memicu hilangnya daya dukung tanah secara tiba-tiba, menyebabkan gedung-gedung kokoh miring seolah tenggelam dan air bercampur lumpur menyembur dari rekahan aspal. Analisis interaksi fisis lapisan hidrosfer dan litosfer pada bencana penyerta ini adalah...
+A. Gelombang longitudinal memadatkan tanah kerikil dan mengusir air keluar sebagai mata air termal yang mendidih.
+B. Peristiwa likuifaksi; getaran siklik gempa menaikkan tekanan pori air di dalam endapan pasir jenuh secara ekstrem, hingga gaya gesek antar butiran sedimen lenyap dan tanah padat berubah perilaku sepenuhnya menyerupai cairan kental.
+C. Abrasi mendadak akibat tsunami laten di bawah tanah yang memecah akuifer karang.
+D. Gelombang Rayleigh di permukaan tanah berinteraksi dengan radiasi matahari, mencairkan mineral silikat tanah seketika.
+
+30. Insinyur struktur di Jepang merancang gedung pencakar langit dengan metode isolasi dasar (base isolation) menggunakan bantalan lead-rubber bearing berlapis baja dan karet di pondasi paling bawah gedung. Ditinjau dari karakteristik gelombang mekanik gempa bumi, prinsip dasar fisika di balik teknologi rekayasa tingkat tinggi ini adalah untuk...
+A. Memperkuat gedung agar sekeras baja dan mampu melawan resonansi tanpa bergetar sama sekali.
+B. Memperpanjang periode getar alami (natural period) bangunan (frekuensi yang sangat rendah) sehingga terlepas (decoupled) dari frekuensi tinggi gelombang seismik tanah, secara signifikan memutus transfer energi kinetik dan perpindahan lateral yang merusak pada pilar bangunan atas.
+C. Mengalirkan energi listrik statis dari kerak tektonik langsung ke tanah dalam agar tidak merusak perangkat kelistrikan gedung (data center).
+D. Membalikkan fase gelombang phase yang masuk sebesar 180 derajat tepat di tiang pancang agar terjadi interferensi destruktif sempurna.

@@ -3,155 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEB Loading</title>
+    <title>Safe Exam Browser</title>
     <style>
-        body, html {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+        html, body {
             width: 100%;
             height: 100%;
-            background-color: transparent;
+            background: transparent;
             overflow: hidden;
             font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             user-select: none;
+            -webkit-user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
-        .splash-box {
-            width: 100%;
-            height: 100%;
-            background-color: #f3f3f3;
-            border: 1px solid #cccccc;
-            box-sizing: border-box;
+        .splash-card {
+            width: 440px;
+            height: 248px;
+            background: #ffffff;
+            border: 1px solid #1e90ff;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
-
-        .splash-top {
+        .splash-body {
+            flex: 1;
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 100%;
-            margin-bottom: 30px;
+            padding: 18px 24px 12px 22px;
+            gap: 22px;
         }
-
         .splash-logo {
-            margin-right: 30px;
-        }
-
-        .splash-logo img {
-            width: 160px;
-            height: 160px;
-        }
-
-        .splash-text {
+            width: 148px;
+            height: 148px;
             display: flex;
-            flex-direction: column;
-        }
-
-        .title-row {
-            display: flex;
-            align-items: baseline;
-            margin-bottom: 20px;
-        }
-
-        .title-seb {
-            color: #d13438; /* Red */
-            font-size: 38px;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .title-desc {
-            color: #444444; /* Dark blue/gray */
-            font-size: 18px;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.1;
-        }
-
-        .version-info {
-            color: #666666;
-            font-size: 12px;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-
-        .copyright-info {
-            color: #888888;
-            font-size: 11px;
-            line-height: 1.4;
-        }
-
-        .splash-footer {
-            width: 80%;
-            display: flex;
-            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-
-        .progress-bar {
-            width: 100%;
-            height: 12px;
-            background-color: #e6e6e6;
-            overflow: hidden;
-            margin-bottom: 15px;
+        .splash-logo img {
+            width: 148px;
+            height: 148px;
+            object-fit: contain;
         }
-
-        .progress-fill {
-            height: 100%;
-            width: 25%;
-            background-color: #0078d7; /* Windows Blue */
-            animation: indeterminate 2.5s infinite ease-in-out;
+        .splash-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
-
-        @keyframes indeterminate {
-            0% { transform: translateX(-100%); width: 25%; }
-            50% { width: 50%; }
-            100% { transform: translateX(400%); width: 25%; }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
         }
-
-        .status-text {
+        .brand-seb {
+            font-size: 38px;
+            font-weight: 700;
+            color: #e07020;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        .brand-words {
+            display: flex;
+            flex-direction: column;
+            font-size: 15px;
+            font-weight: 400;
+            color: #3a6db5;
+            line-height: 1.15;
+        }
+        .version-text {
             font-size: 13px;
-            font-weight: 600;
-            color: #333333;
+            color: #555555;
+            margin-bottom: 14px;
+        }
+        .copyright-text {
+            font-size: 11px;
+            color: #777777;
+            line-height: 1.4;
+        }
+        .splash-footer {
+            height: 26px;
+            background: #e6e6e6;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 35%;
+            background: #28b648;
+            transition: width 0.5s ease;
+            animation: seb-progress 2.2s ease-in-out infinite;
+        }
+        @keyframes seb-progress {
+            0% { width: 18%; left: 0%; }
+            50% { width: 58%; left: 22%; }
+            100% { width: 30%; left: 75%; }
+        }
+        .status-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            color: #222222;
+            font-weight: 400;
         }
     </style>
 </head>
 <body>
-    <div class="splash-box">
-        <div class="splash-top">
+    <div class="splash-card">
+        <div class="splash-body">
             <div class="splash-logo">
-                <img src="seb-icon.ico" alt="SEB Logo" onerror="this.style.display='none'">
+                <img src="seb-logo.png" alt="SEB Logo">
             </div>
-            <div class="splash-text">
-                <div class="title-row">
-                    <div class="title-seb">SEB</div>
-                    <div class="title-desc">
+            <div class="splash-info">
+                <div class="brand-row">
+                    <span class="brand-seb">SEB</span>
+                    <div class="brand-words">
                         <span>Safe</span>
                         <span>Exam</span>
                         <span>Browser</span>
                     </div>
                 </div>
-                <div class="version-info">
-                    Version 3.0.1 (x64)<br>
-                    Build 3.0.1.163
-                </div>
-                <div class="copyright-info">
-                    Copyright © 2020 ETH Zürich<br>
-                    Educational Development and<br>
-                    Technology (LET)
+                <div class="version-text">Version 3.10.2 (x64)</div>
+                <div class="copyright-text">
+                    Copyright © 2025 ETH Zürich,<br>
+                    IT Services
                 </div>
             </div>
         </div>
         <div class="splash-footer">
-            <div class="progress-bar">
-                <div class="progress-fill"></div>
-            </div>
-            <div class="status-text">Initializing configuration</div>
+            <div class="progress-fill"></div>
+            <div class="status-text" id="statusText">Initializing new session...</div>
         </div>
     </div>
+
+    <script>
+        const stages = [
+            'Initializing new session...',
+            'Initializing applications...',
+            'Initializing clipboard...',
+            'Initializing configuration...'
+        ];
+        let idx = 0;
+        setInterval(() => {
+            idx = (idx + 1) % stages.length;
+            const el = document.getElementById('statusText');
+            if (el) el.textContent = stages[idx];
+        }, 1200);
+    </script>
 </body>
 </html>

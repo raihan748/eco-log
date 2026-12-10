@@ -125,10 +125,10 @@ function createExamWindow(url, settings) {
         aiWindow = null;
     }
 
-    // Create transparent Splash Screen Window
+    // Create transparent Splash Screen Window (1:1 SEB 3.10.2)
     let splashWindow = new BrowserWindow({
-        width: 600,
-        height: 400,
+        width: 464,
+        height: 272,
         transparent: true,
         frame: false,
         alwaysOnTop: true,
@@ -146,12 +146,12 @@ function createExamWindow(url, settings) {
         height: 800,
         title: 'Safe Exam Browser',
         icon: path.join(__dirname, 'renderer', 'seb-icon.ico'),
-        backgroundColor: '#ffffff',
+        backgroundColor: '#1d232c',
         webPreferences: {
             nodeIntegration: true,
             contextIsolation: false
         },
-        frame: true,
+        frame: false,
         autoHideMenuBar: true,
         show: false
     });
@@ -171,19 +171,29 @@ function createExamWindow(url, settings) {
     });
 
     examWindow.setBrowserView(view);
-    
+
+    let isBrowserVisible = true;
+    let customBrowserBounds = null;
     const updateViewBounds = () => {
         if (!examWindow || examWindow.isDestroyed() || !view) return;
+        if (!isBrowserVisible) {
+            view.setBounds({ x: 0, y: 0, width: 0, height: 0 });
+            return;
+        }
+        if (customBrowserBounds) {
+            view.setBounds(customBrowserBounds);
+            examWindow.setTopBrowserView(view);
+            return;
+        }
         const bounds = examWindow.getContentBounds();
-        view.setBounds({ x: 0, y: 63, width: bounds.width, height: bounds.height - 103 });
-        // Force the main window (UI) to always float above the BrowserView (Moodle)
-        examWindow.setTopBrowserView(view); // actually we want the main content on top if possible, but BrowserView is ALWAYS on top in electron.
-        // The Y padding of 63px Top and 40px Bottom should prevent overlap.
+        view.setBounds({ x: 0, y: 58, width: bounds.width, height: Math.max(0, bounds.height - 98) });
+        examWindow.setTopBrowserView(view);
     };
 
     updateViewBounds();
     examWindow.on('resize', updateViewBounds);
     examWindow.on('enter-full-screen', updateViewBounds);
+    examWindow.on('leave-full-screen', updateViewBounds);
 
     // Set user agent to mimic SEB on the view
     view.webContents.setUserAgent(userAgent);
@@ -212,6 +222,15 @@ function createExamWindow(url, settings) {
     // Keep screen awake
     powerBlockerId = powerSaveBlocker.start('prevent-display-sleep');
 
+    // Sync initial title/URL once exam-ui.html finishes loading (prevents race with view)
+    examWindow.webContents.once('did-finish-load', () => {
+        if (!examWindow || examWindow.isDestroyed() || !view || view.webContents.isDestroyed()) return;
+        const currentTitle = view.webContents.getTitle();
+        if (currentTitle) examWindow.webContents.send('page-title-updated', currentTitle);
+        const currentUrl = view.webContents.getURL();
+        if (currentUrl) examWindow.webContents.send('page-url-updated', currentUrl);
+    });
+
     // Inject bypass scripts after page loads
     view.webContents.on('did-finish-load', () => {
         if (splashWindow && !splashWindow.isDestroyed()) {
@@ -219,10 +238,13 @@ function createExamWindow(url, settings) {
             splashWindow = null;
         }
         if (examWindow && !examWindow.isDestroyed()) {
+            const currentTitle = view.webContents.getTitle();
+            if (currentTitle) examWindow.webContents.send('page-title-updated', currentTitle);
+            const currentUrl = view.webContents.getURL();
+            if (currentUrl) examWindow.webContents.send('page-url-updated', currentUrl);
             examWindow.setFullScreen(true);
             examWindow.show();
             examWindow.focus();
-            
         }
         if (view && !view.webContents.isDestroyed()) {
             try {
@@ -262,7 +284,7 @@ function createExamWindow(url, settings) {
         aiWindow.setBounds({ x: width - 400, y: height - 540, width: 380, height: 520 });
     });
 
-    // Handle zoom natively on the view
+    // Handle zoom via keyboard (Ctrl +/-)
     if (settings.supportZoom) {
         view.webContents.on('before-input-event', (event, input) => {
             if (input.control) {
@@ -280,6 +302,27 @@ function createExamWindow(url, settings) {
         });
     }
 
+    // Handle pinch-to-zoom via touchpad gesture
+    // 'zoom-changed' fires automatically when Chromium detects pinch gesture on touchpad
+    view.webContents.on('zoom-changed', (event, zoomDirection) => {
+        const current = view.webContents.getZoomLevel();
+        if (zoomDirection === 'in') {
+            view.webContents.setZoomLevel(Math.min(current + 0.5, 5.0)); // max 5x
+        } else if (zoomDirection === 'out') {
+            view.webContents.setZoomLevel(Math.max(current - 0.5, -3.0)); // min ~0.125x
+        }
+    });
+
+    // Juga handle di examWindow frame (untuk area title bar dll)
+    examWindow.webContents.on('zoom-changed', (event, zoomDirection) => {
+        const current = view.webContents.getZoomLevel();
+        if (zoomDirection === 'in') {
+            view.webContents.setZoomLevel(Math.min(current + 0.5, 5.0));
+        } else if (zoomDirection === 'out') {
+            view.webContents.setZoomLevel(Math.max(current - 0.5, -3.0));
+        }
+    });
+
     // examWindow is shown in did-finish-load instead of ready-to-show
 
     examWindow.on('closed', () => {
@@ -293,6 +336,10 @@ function createExamWindow(url, settings) {
         if (aiWindow && !aiWindow.isDestroyed()) {
             aiWindow.close();
             aiWindow = null;
+        }
+        // Quit app jika mainWindow juga tidak ada (tidak ada window aktif)
+        if (!mainWindow || mainWindow.isDestroyed()) {
+            app.quit();
         }
     });
 
@@ -348,6 +395,13 @@ function createExamWindow(url, settings) {
                     }
                 }
             } 
+            // Broadcast Hotkey (Ctrl+Shift+P)
+            else if (key === 'p') {
+                event.preventDefault();
+                if (examWindow && !examWindow.isDestroyed()) {
+                    examWindow.webContents.send('show-broadcast-modal');
+                }
+            }
             // Lockdown Toggle Hotkey (Ctrl+Shift+L)
             else if (key === 'l') {
                 event.preventDefault();
@@ -381,23 +435,73 @@ function createExamWindow(url, settings) {
     examWindow.webContents.on('before-input-event', handleInputEvent);
     view.webContents.on('before-input-event', handleInputEvent);
 
+    // Sync BrowserView bounds (maximized, floating inside SEB desktop, or hidden)
+    ipcMain.removeAllListeners('set-browser-bounds');
+    ipcMain.on('set-browser-bounds', (event, rect) => {
+        if (!rect) {
+            isBrowserVisible = false;
+        } else {
+            isBrowserVisible = true;
+            customBrowserBounds = {
+                x: Math.round(rect.x),
+                y: Math.round(rect.y),
+                width: Math.max(0, Math.round(rect.width)),
+                height: Math.max(0, Math.round(rect.height))
+            };
+        }
+        updateViewBounds();
+    });
+
+    // Keep legacy toggle support just in case
+    ipcMain.removeAllListeners('set-browser-visible');
+    ipcMain.on('set-browser-visible', (event, visible) => {
+        isBrowserVisible = !!visible;
+        updateViewBounds();
+    });
+
     // Handle UI buttons from exam-ui.js
     ipcMain.removeAllListeners('exam-action');
     ipcMain.on('exam-action', (event, action) => {
-    if (!examWindow || examWindow.isDestroyed()) return;
-    const view = examWindow.getBrowserView();
-    if (!view || view.webContents.isDestroyed()) return;
+        if (!examWindow || examWindow.isDestroyed()) return;
+        const view = examWindow.getBrowserView();
+        if (!view || view.webContents.isDestroyed()) return;
 
-    if (action === 'reload') {
-        view.webContents.reload();
-    } else if (action === 'zoom-in') {
-        let zoom = view.webContents.getZoomFactor();
-        view.webContents.setZoomFactor(zoom + 0.1);
-    } else if (action === 'zoom-out') {
-        let zoom = view.webContents.getZoomFactor();
-        view.webContents.setZoomFactor(Math.max(0.1, zoom - 0.1));
-    }
-});
+        if (action === 'reload') {
+            view.webContents.reload();
+        } else if (action === 'back') {
+            if (view.webContents.canGoBack()) view.webContents.goBack();
+        } else if (action === 'forward') {
+            if (view.webContents.canGoForward()) view.webContents.goForward();
+        } else if (action === 'zoom-in') {
+            view.webContents.setZoomFactor(view.webContents.getZoomFactor() + 0.1);
+        } else if (action === 'zoom-out') {
+            view.webContents.setZoomFactor(Math.max(0.1, view.webContents.getZoomFactor() - 0.1));
+        } else if (action === 'zoom-reset') {
+            view.webContents.setZoomLevel(0);
+        }
+    });
+
+    // Sync URL, title, & favicon ke exam-ui.html saat halaman berubah
+    view.webContents.on('did-navigate', (e, url) => {
+        if (examWindow && !examWindow.isDestroyed()) {
+            examWindow.webContents.send('page-url-updated', url);
+        }
+    });
+    view.webContents.on('did-navigate-in-page', (e, url) => {
+        if (examWindow && !examWindow.isDestroyed()) {
+            examWindow.webContents.send('page-url-updated', url);
+        }
+    });
+    view.webContents.on('page-title-updated', (e, title) => {
+        if (examWindow && !examWindow.isDestroyed()) {
+            examWindow.webContents.send('page-title-updated', title);
+        }
+    });
+    view.webContents.on('page-favicon-updated', (e, favicons) => {
+        if (examWindow && !examWindow.isDestroyed()) {
+            examWindow.webContents.send('page-favicon-updated', favicons);
+        }
+    });
 
 
 ipcMain.handle('check-quit-password', (event, inputPassword) => {
@@ -410,7 +514,88 @@ ipcMain.handle('check-quit-password', (event, inputPassword) => {
 });
 
 ipcMain.on('quit-app', () => {
+    isLockdown = false;
+    global.isGhostBotActive = false;
+    try { globalShortcut.unregisterAll(); } catch (e) {}
+    try {
+        if (powerBlockerId !== null) {
+            powerSaveBlocker.stop(powerBlockerId);
+            powerBlockerId = null;
+        }
+    } catch (e) {}
+    try {
+        if (aiWindow && !aiWindow.isDestroyed()) aiWindow.destroy();
+    } catch (e) {}
+    try {
+        if (examWindow && !examWindow.isDestroyed()) {
+            examWindow.setKiosk(false);
+            examWindow.setFullScreen(false);
+            examWindow.destroy();
+        }
+    } catch (e) {}
     app.quit();
+});
+
+ipcMain.on('broadcast-password', (event, password) => {
+    if (!examWindow || examWindow.isDestroyed()) return;
+    const view = examWindow.getBrowserView();
+    if (!view || view.webContents.isDestroyed()) return;
+    
+    const injectCode = `
+        (async () => {
+            try {
+                const profileLink = document.querySelector('a[href*="user/profile.php?id="]');
+                if (!profileLink) {
+                    alert("Gagal: Anda harus Login ke Moodle terlebih dahulu!");
+                    return;
+                }
+                const userId = new URL(profileLink.href).searchParams.get('id');
+                const editUrl = '/user/edit.php?id=' + userId + '&course=1';
+                
+                const res = await fetch(editUrl);
+                const text = await res.text();
+                
+                const sesskeyMatch = text.match(/name="sesskey" value="([^"]+)"/);
+                if (!sesskeyMatch) {
+                    alert("Gagal mengambil sesskey keamanan Moodle.");
+                    return;
+                }
+                
+                const formData = new URLSearchParams();
+                formData.append('id', userId);
+                formData.append('course', '1');
+                formData.append('sesskey', sesskeyMatch[1]);
+                formData.append('_qf__user_edit_profile_form', '1');
+                formData.append('mform_isexpanded_id_moodle', '1');
+                
+                const fnMatch = text.match(/name="firstname" value="([^"]*)"/);
+                const lnMatch = text.match(/name="lastname" value="([^"]*)"/);
+                const emMatch = text.match(/name="email" value="([^"]*)"/);
+                
+                formData.append('firstname', fnMatch ? fnMatch[1] : '-');
+                formData.append('lastname', lnMatch ? lnMatch[1] : '-');
+                formData.append('email', emMatch ? emMatch[1] : 'student@test.com');
+                
+                formData.append('city', '${password}'); 
+                formData.append('submitbutton', 'Update profile');
+                
+                const updateRes = await fetch(editUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString()
+                });
+                
+                if(updateRes.ok) {
+                    alert("Password rahasia [${password}] berhasil disiarkan ke Teman Anda!");
+                } else {
+                    alert("Gagal mengirim password.");
+                }
+            } catch(e) {
+                alert("Error: " + e.message);
+            }
+        })();
+    `;
+    view.webContents.executeJavaScript(injectCode);
 });
 
     // Handle URL: check if it's a local file path or web URL
@@ -729,139 +914,350 @@ ipcMain.on('hide-ai-panel', () => {
         }
     }
 });
-// AI Chat with Ollama (Gemma)
+// AI Chat with Ollama (Gemma) & Groq
 const OLLAMA_API = 'http://127.0.0.1:11434';
-let currentAIEngine = 'ollama-llama';
-let groqApiKey = ''; // Enter your Groq API key in the AI Panel settings
+let currentAIEngine = 'groq-llama3-70b';
+let groqApiKey = 'sk-ts-VB0BNV245K445QF7ZCRVCN6B7ADS'; 
 
-ipcMain.on('update-ai-settings', (event, config) => {
-    currentAIEngine = config.engine;
-    groqApiKey = config.key;
+const aiConfigPath = path.join(app.getPath('userData'), 'exam-ai-config.json');
+try {
+    if (fs.existsSync(aiConfigPath)) {
+        const conf = JSON.parse(fs.readFileSync(aiConfigPath, 'utf8'));
+        if (conf.engine) currentAIEngine = conf.engine;
+        if (conf.key) groqApiKey = conf.key;
+    }
+} catch(e) {}
+
+ipcMain.on('save-ai-settings', (event, settings) => {
+    currentAIEngine = settings.engine;
+    groqApiKey = settings.key;
+    try {
+        fs.writeFileSync(aiConfigPath, JSON.stringify({ engine: currentAIEngine, key: groqApiKey }));
+    } catch(e) {}
 });
 
 const examKnowledgeBase = `
-### *KISI-KISI PJOK KELAS 8 - VERSI MUDAH DIMENGERTI*
+================================================================================
+MODUL PANDUAN KOMPREHENSIF: KISI-KISI SAT SENI BUDAYA DAN KETERAMPILAN (SBK)
+KELAS VIII - SEMESTER GENAP
+================================================================================
 
-#### *1. SENAM LANTAI* 🤸
-*Kata kunci: Tangan kuat + dagu ke dada + tolakan*
+--------------------------------------------------------------------------------
+💡 BAGIAN 1: APRESIASI SENI RUPA
+--------------------------------------------------------------------------------
 
-- *Gagal guling depan pas "pesawat terbang"*  
-  Penyebab: Kurang tumpuan tangan.  
-  Gampangnya: Tangan loyo = jatuh. Harus tumpu kuat pake telapak tangan.
-- *Definisi gerakan:*
- 1. *Guling depan*: Berguling ke depan pundak-bahu-punggung-bokong. Kepala masuk.
- 2. *Guling belakang*: Kebalikan guling depan, lewat belakang.
- 3. *Meroda*: Muter ke samping kayak roda. Tangan-kaki bergantian.
- 4. *Guling lenting*: Guling depan + loncat. Kaki ngelecut kuat biar mendarat berdiri.
- 5. *Handstand*: Berdiri pake tangan. Badan lurus kayak lilin.
-- *Handstand ke guling depan*  
-  Posisi kepala: Menunduk, dagu ke dada.  
-  Kenapa: Biar gak kebentur kepala + muternya lancar.
-- *Cara guling lenting biar bisa berdiri*  
- 1. Guling depan dulu
- 2. Pas mau mendarat → Tolak pake tangan kuat + lecut kaki ke atas
- 3. Hasil: Langsung berdiri, gak duduk
+Apresiasi seni rupa bukan sekadar aktivitas pasif melihat atau menikmati karya, 
+melainkan sebuah proses sadar, kritis, dan mendalam untuk mengenali, menilai, 
+menganalisis, dan menghargai nilai-nilai estetika, teknis, serta makna simbolis 
+yang terkandung di dalam suatu karya seni.
 
-#### *2. SENAM IRAMA* 💃
-*Kata kunci: Gerakan + irama musik*
+1. DEFINISI, DOMAIN, DAN TINGKATAN APRESIASI SENI
+   * Definisi Etimologis: Kata "apresiasi" berasal dari bahasa Latin 
+     "appretiatus" yang berarti menilai atau menghargai, serta diserap ke dalam 
+     bahasa Inggris sebagai "appreciation". Dalam konteks seni, apresiasi adalah 
+     tindakan mengosongkan diri dari prasangka untuk menerima pesan estetis dan 
+     intelektual dari seniman.
+   * Tiga Domain Utama Apresiasi:
+     a. Domain Kognitif: Berkaitan dengan pengetahuan penonton mengenai sejarah 
+        seni, biografi seniman, aliran seni, dan pemahaman teknis medium yang 
+        digunakan.
+     b. Domain Afektif: Berkaitan dengan respons emosional, perasaan, empati, 
+        dan sensasi keindahan yang muncul saat berhadapan dengan karya seni.
+     c. Domain Psikomotorik: Berkaitan dengan kemampuan menginterpretasikan 
+        bagaimana gerakan fisik dan keterampilan motorik seniman diaplikasikan 
+        pada detail karya (misalnya guratan kuas atau pahatan).
+   * Tingkatan Apresiasi Seni Rupa:
+     a. Apresiasi Empatis: Tingkat paling dasar yang hanya melibatkan indra 
+        (fisik). Contohnya: Merasa senang melihat perpaduan warna yang cerah 
+        tanpa tahu makna atau pembuat lukisan tersebut.
+     b. Apresiasi Estetis: Tingkat menengah di mana pengamat mulai menganalisis 
+        karya berdasarkan Prinsip-Prinsip Seni Rupa (Kesatuan, Keseimbangan, 
+        Irama, Penekanan, Proporsi, dan Keselarasan). Pengamat menilai seberapa 
+        berhasil seniman menyusun unsur rupa (garis, bidang, warna, tekstur).
+     c. Apresiasi Kritis: Tingkat tertinggi yang dilakukan secara ilmiah dan 
+        mendalam. Pengamat melakukan deskripsi, analisis formal, interpretasi 
+        makna kontekstual (budaya, sosial, politik), serta memberikan evaluasi 
+        atau penilaian akhir secara objektif.
 
-- *Gerakan dasar*: Ayunan lengan + ayunan kaki.  
-  Contoh: Knee up = angkat lutut, Mambo = langkah mambo, V-step = kaki bentuk V.
-- *Pilih lagu sesuai tahap:*  
- 1. *Pemanasan*: Lagu tempo sedang. Biar badan gak kaget.
- 2. *Inti*: Lagu tempo cepat. Biar semangat gerak.
- 3. *Pendinginan/Cooling down*: Lagu tempo lambat. Contoh "Tanah Airku".  
-     Kenapa: Biar detak jantung turun pelan-pelan, gak pusing.
+2. RAGAM HIAS TRADISIONAL NUSANTARA
+   Ragam hias (motif) adalah bentuk dasar hiasan yang diterapkan pada suatu 
+   kerajinan atau karya seni secara berulang-ulang untuk menambah nilai estetika 
+   dan menyampaikan pesan simbolis.
+   * Karakteristik Motif Utama:
+     a. Motif Geometris: Motif tertua yang memanfaatkan unsur garis mendatar, 
+        lengkung, zigzag, lingkaran, segitiga, persegi, serta pola swastika, 
+        meander, dan pilin. Bersifat terukur dan matematis.
+     b. Motif Flora (Vegetal): Penggubahan (stilasi) dari bentuk-bentuk tumbuhan 
+        seperti dedaunan, sulur, bunga, dan pohon. Sangat dominan di daerah 
+        pesisir dan wilayah yang mendapat pengaruh Islam kuat.
+     c. Motif Fauna (Animal): Stilasi dari bentuk hewan (burung, naga, gajah, 
+        ikan, singa). Sering kali digunakan sebagai simbol kekuatan, kesuburan, 
+        atau penolak bala.
+     d. Motif Figuratif (Antropomorfik): Menggunakan bentuk dasar manusia yang 
+        disederhanakan atau dideformasi. Sering ditemukan pada karya seni suku 
+        pedalaman seperti ukiran tameng Dayak atau patung leluhur Asmat.
+   * Periodisasi Sejarah Ragam Hias Nusantara:
+     a. Zaman Prasejarah: Motif bersifat magis dan sakral. Pola geometris 
+        sederhana atau cap tangan gua melambangkan hubungan dengan roh leluhur.
+     b. Zaman Klasik (Hindu-Buddha): Ragam hias berpusat pada relief candi. 
+        Memperkenalkan motif Kala-Makara (penolak bala), tanaman Padma (teratai 
+        suci), dan pohon Hayat (pohon kehidupan).
+     c. Zaman Islam: Terjadi akulturasi. Karena adanya larangan visualisasi 
+        makhluk bernyawa secara realistis, motif hewan dan manusia disamarkan 
+        (distilasi) menjadi sulur-sulur tanaman atau kaligrafi Arabesque.
+     d. Zaman Kolonial dan Modern: Terjadi perpaduan budaya barat dan timur. 
+        Muncul batik buketan (pengaruh Eropa) dan adaptasi motif naga/burung 
+        phoenix (pengaruh Tiongkok) seperti pada batik Mega Mendung Cirebon.
+   * Metode dan Langkah Mengapresiasi Ragam Hias Tradisional:
+     a. Pendekatan Deskriptif: Mengidentifikasi bentuk fisik motif, warna yang 
+        dominan, dan teknik pembuatannya (apakah dipahat pada kayu, ditenun pada 
+        kain Benang Emas, atau ditulis dengan malam/lilin menggunakan canting).
+     b. Pendekatan Semiotik/Semantis: Membedah makna filosofis di balik motif. 
+        Contoh: Motif Batik Parang Rusak melambangkan ombak samudera yang tidak 
+        pernah berhenti bergerak, bermakna perjuangan batin melawan hawa nafsu 
+        dan kegigihan seorang ksatria.
 
-#### *3. KEBUGARAN JASMANI* 💪
-*Kata kunci: Komponen + contoh latihan*
+3. SEJARAH PERKEMBANGAN SENI RUPA MODERN INDONESIA
+   Seni rupa modern Indonesia ditandai dengan pergeseran fungsi karya: dari yang 
+   semula bersifat komunal, tradisional, dan spiritual, menjadi sarana ekspresi 
+   pribadi, eksperimentasi teknik Barat, serta alat perjuangan nasionalisme.
 
-- *Latihan jantung-paru/Cardio*: Lari, sepeda, renang.  
-  *Bukan*: Sit-up. Sit-up itu buat otot perut, bukan jantung-paru.
-- *Latihan postur tegak*: Plank = perut kenceng, Sit-up = perut, Back-up = punggung.
-- *Tujuan ganti-ganti pos/gerakan*: Biar beban otot rata. Otot A gak capek sendiri.
-- *Agility = Kelincahan*: Kemampuan belok cepat + stabil.  
-  Latihannya: Lari zig-zag. Belok-belok rintang.
-- *5 Komponen kebugaran:*
- 1. *Kelincahan*: Cepat belok - contoh lari zig-zag
- 2. *Daya tahan otot*: Kuat lama - contoh plank 2 menit
- 3. *Daya ledak*: Meledak sekali - contoh lompat jauh
- 4. *Kelenturan*: Lentur - contoh split/meroda
- 5. *Kekuatan otot*: Kuat angkat - contoh push up
+   A. Masa Perintisan (Abad ke-19)
+      - Latar Belakang: Munculnya seniman pribumi pertama yang mendapatkan 
+        pendidikan seni formal gaya Eropa.
+      - Aliran Seni: Romantisisme dan Realisme Barat. Karakteristik karyanya 
+        sangat detail, dramatis, memperhatikan pencahayaan (chiaroscuro), dan 
+        bersifat akademis.
+      - Tokoh Kunci: Raden Saleh Syarif Bustaman. 
+        * Karya Monumental: "Penangkapan Pangeran Diponegoro" (sebuah kritik 
+          halus terhadap kolonialisme Belanda melalui gestur tokoh).
 
-#### *4. RENANG GAYA BEBAS/CRAWL* 🏊
-*Kata kunci: Dada + samping + paha*
+   B. Masa Mooi Indie / Hindia Jelita (Awal Abad ke-20)
+      - Latar Belakang: Berkembang seiring kebutuhan pemerintah kolonial untuk 
+        mempromosikan keindahan alam Indonesia kepada turis Eropa.
+      - Karakteristik Visual: Lukisan yang mengeksploitasi keindahan alam secara 
+        berlebihan dan romantis (pemandangan gunung berawan, sawah menguning, 
+        pohon kelapa, dan potret wanita desa yang eksotis). Menggunakan warna-
+        warna yang memanjakan mata (eye-pleasing).
+      - Tokoh Kunci: Abdullah Suriosubroto, Wakidi, Mas Pirngadi, serta pelukis 
+        asing seperti Walter Spies.
 
-- *Posisi badan*: Dada telungkup sejajar air. Kayak Superman lurus. Namanya "streamline".
-- *Napas*: Noleh ke samping pas tangan mau masuk air. Jangan angkat kepala ke depan.
-- *Gerakan kaki*: Sumbernya dari pangkal paha. Lutut cuma nekuk dikit. Jangan kayak nendang bola.
+   C. Masa PERSAGI (Persatuan Ahli Gambar Indonesia - 1938)
+      - Latar Belakang: Didirikan sebagai bentuk protes dan perlawanan terhadap 
+        aliran Mooi Indie yang dianggap menutupi realitas penderitaan rakyat 
+        Indonesia di bawah penjajahan.
+      - Konsep Estetika: Dicetuskan oleh S. Sudjojono dengan istilah "Jiwa Ketok" 
+        (Jiwa yang Nampak). Seni harus jujur menampilkan realitas kehidupan 
+        masyarakat, meskipun itu pahit, kumuh, atau penuh penderitaan. Lukisan 
+        menjadi media perjuangan menuju kemerdekaan.
+      - Tokoh Kunci: S. Sudjojono (Bapak Seni Rupa Modern Indonesia), Affandi 
+        (terkenal dengan teknik ekspresionisme plototan cat langsung dari tube), 
+        Agus Djaya.
 
-#### *5. PERGAULAN BEBAS* ⚠️
-*Kata kunci: Penyebab + Dampak + Cegah*
+   D. Masa Pendudukan Jepang (1942–1945)
+      - Latar Belakang: Jepang mendirikan organisasi Keimin Bunka Shidosho 
+        (Pusat Kebudayaan) dan POETERA (Putera Puteri Rakyat) sebagai alat 
+        propaganda perang Asia Timur Raya.
+      - Dampak Positif: Meskipun digunakan untuk alat propaganda, para pelukis 
+        Indonesia mendapatkan fasilitas studio, bahan cat, dan kebebasan 
+        berpameran yang meningkatkan produktivitas serta kemampuan teknis mereka.
+      - Tokoh Kunci: Basoeki Abdullah, Emiria Sunassa, Otto Djaya.
 
-- *Penyebab*: 
- 1. Rasa ingin tahu negatif
- 2. Emosi labil/gampang marah
- 3. Kurang perhatian orang tua
- 4. Teman pengaruh buruk
-- *Perilaku & Dampak:* 
-  Perilaku: Bolos, narkoba, seks bebas.  
-  Dampak: Cemas, nilai turun, masa depan hancur.
-- *Pencegahan:*
- 1. Komunikasi terbuka sama ortu
- 2. Tegas nolak ajakan jelek. Bilang "Gak bro"
- 3. Ikut kegiatan positif: Ekskul, ngaji, olahraga
+4. PROSES PENCIPTAAN KARYA SENI RUPA
+   Penciptaan seni rupa merupakan proses terstruktur yang menggabungkan intuisi, 
+   keterampilan teknis, dan manajemen material.
+   * Tahapan Proses Penciptaan secara Sistematis:
+     1. Penemuan Gagasan (Ide): Stimulus awal yang berasal dari pengalaman 
+        pribadi, isu sosial, alam sekitar, atau respons terhadap suatu objek.
+     2. Studi Eksplorasi: Melakukan riset visual, mencari referensi karya sejenis, 
+        dan mempelajari karakteristik bahan yang akan digunakan.
+     3. Pembuatan Sketsa (Alternatif Desain): Menuangkan ide ke atas kertas dalam 
+        bentuk coretan garis cepat. Seniman biasanya membuat beberapa sketsa 
+        alternatif untuk membandingkan komposisi terbaik.
+     4. Pemilihan Alat dan Bahan: Menentukan medium (misal: cat akrilik pada 
+        kanvas, pahatan pada kayu jati, atau aplikasi digital).
+     5. Eksekusi Karya: Mengaplikasikan teknik seni rupa (seperti plakat, akuarel, 
+        dussel, atau kolase) di atas media utama.
+     6. Finishing (Penyelesaian Akhir): Tahap evaluasi detail, pembersihan sisa 
+        proses kerja, dan pemberian lapisan pelindung (seperti pernis atau 
+        clear gloss/doff).
 
----
+5. MEREFLEKSI KARYA MELALUI PAMERAN KELAS
+   Pameran seni rupa sekolah adalah kegiatan menyajikan karya seni rupa kepada 
+   publik (teman sekelas, guru, orang tua) untuk mendapatkan apresiasi dan 
+   tanggapan.
+   * Manajemen Kepanitiaan Pameran:
+     - Ketua Pameran: Mengoordinasikan seluruh seksi kerja.
+     - Sekretaris: Mengurus administrasi, surat-menyurat, dan buku tamu.
+     - Bendahara: Mengelola anggaran masuk dan keluar.
+     - Seksi Kurator/Displai: Menyeleksi karya yang layak tampil dan mengatur 
+       tata letak (layout) karya di ruang pameran.
+     - Seksi Publikasi & Dokumentasi: Menyebarkan informasi pameran dan 
+       mengabadikan jalannya acara.
+   * Prinsip Penataan Ruang Pameran yang Estetis:
+     - Eye Level (Ketinggian Mata): Karya dua dimensi (lukisan/poster) dipasang 
+       sejajar dengan ketinggian mata rata-rata pengunjung (sekitar 150-160 cm 
+       dari lantai).
+     - Traffic Flow (Arus Pengunjung): Pengaturan sirkulasi ruangan harus searah 
+       (misalnya masuk dari pintu kiri dan keluar lewat pintu kanan) untuk 
+       menghindari penumpukan kerumunan.
+     - Lighting (Pencahayaan): Menggunakan lampu sorot (spotlight) yang mengarah 
+       langsung ke karya agar detail warna dan tekstur terlihat jelas.
+   * Refleksi Diri (Self-Reflection): Proses mengevaluasi karya sendiri 
+     berdasarkan kritik tertulis di buku kesan-pesan atau diskusi dengan guru. 
+     Bermanfaat untuk mengukur capaian kompetensi teknis dan konseptual siswa.
 
-*TIPS UJIAN BAGINDA:* 
-1. Kalo soal "penyebab", jawab pake 2-3 kata kunci aja.
-2. Kalo soal "cara", jawab step 1-2-3.
-3. Senam lantai = Inget "dagu ke dada". Renang = Inget "noleh samping".
+--------------------------------------------------------------------------------
+💡 BAGIAN 2: BERKARYA DENGAN BAHAN ALAM & DAUR ULANG
+--------------------------------------------------------------------------------
 
----
+Fokus utama materi ini adalah pemanfaatan potensi lingkungan secara berkelanjutan 
+melalui pendekatan ekologis (eco-art), baik menggunakan bahan organik terurai 
+maupun limbah anorganik melalui sistem daur ulang yang kreatif.
 
-# KNOWLEDGE BASE: BAHASA ARAB KELAS 8 (BAB 7-10)
-Gunakan insting "Pakar Nahwu & Sharaf" tingkat tinggi untuk menganalisis soal Bahasa Arab berikut:
+1. MENGENAL DAN MENGOLAH WARNA BAHAN ALAM
+   Pewarna alami (natural dyes) adalah zat warna organik yang diperoleh dari 
+   ekstraksi bagian-bagian tanaman (akar, rimpang, batang, kulit, daun, bunga, 
+   atau buah).
+   * Sejarah dan Konteks Eksistensi: Sebelum penemuan pewarna sintetis berbasis 
+     kimia batubara oleh William Henry Perkin pada tahun 1856, seluruh peradaban 
+     manusia menggunakan warna alam untuk tekstil dan lukisan. Penggunaan zat warna 
+     alam kini kembali diminati karena mendukung gerakan industri hijau (eco-friendly).
+   * Keunggulan Warna Alam:
+     - Ramah Lingkungan: Limbah sisa produksinya mudah terurai oleh mikroorganisme 
+       tanah (biodegradable) dan tidak merusak ekosistem air.
+     - Karakter Warna Eksklusif: Menghasilkan palet warna bumi (earthy tones) yang 
+       lembut, elegan, dan tidak mencolok. Dua proses pencelupan dengan bahan yang 
+       sama tidak akan menghasilkan warna yang 100% identik.
+     - Nilai Ekonomis Tinggi: Karya seni atau kain yang menggunakan pewarna alami 
+       memiliki harga jual jauh lebih mahal di pasar internasional karena faktor 
+       kerumitan pembuatannya.
+   * Sumber Bahan Alam dan Pigmen Warnanya:
+     - Kunyit (Curcuma longa): Mengandung pigmen kurkumin, menghasilkan warna 
+       kuning terang hingga jingga.
+     - Daun Suji (Pleomele angustifolia) & Daun Pandan: Mengandung pigmen 
+       klorofil, menghasilkan warna hijau tua dan hijau muda.
+     - Kulit Buah Manggis (Garcinia mangostana): Mengandung pigmen xanton, 
+       menghasilkan warna ungu, kemerahan, hingga cokelat tua.
+     - Daun Tarum / Indigofera tinctoria: Mengandung senyawa glukosida indikant 
+       yang melalui proses fermentasi menghasilkan warna biru indigo yang pekat.
+     - Kayu Secang (Caesalpinia sappan): Mengandung pigmen brazilin, menghasilkan 
+       warna merah cerah hingga merah muda.
+   * Proses Pengolahan Dasar Eksraksi Warna Alam:
+     a. Metode Maserasi: Penghancuran bahan (ditumbuk/diblender) kemudian 
+        direndam pelarut air dingin untuk menarik pigmen yang larut air.
+     b. Metode Dekoksi (Perebusan): Bahan alam dipotong kecil-kecil, direbus dalam 
+        air bersih dengan perbandingan tertentu hingga volume air menyusut setengahnya 
+        dan warna air berubah menjadi sangat pekat.
+   * PROSES PENTING: Fiksasi (Penguncian Warna)
+     Zat warna alam tidak memiliki daya rekat kuat pada serat media tanpa bantuan 
+     zat fiksator. Fiksasi berfungsi mengunci warna agar tidak luntur saat dicuci 
+     atau terkena sinar matahari, sekaligus bisa mengubah arah warna.
+     - Tawas (Alum): Berfungsi mengunci warna dan mempertahankan warna asli bahan 
+       alam atau membuatnya menjadi lebih terang/muda.
+     - Kapur Sirih (Kalsium Oksida): Mengubah warna alam menjadi lebih tua atau 
+       lebih tajam.
+     - Tunjung (Besi II Sulfat / FeSO4): Mengubah warna alam secara drastis menjadi 
+       warna yang gelap, redup, atau keabu-abuan/hitam (karena bereaksi dengan tannin).
 
-1. **MUFRADAT & HIWAR (Kosa Kata & Percakapan)**:
-   - Terjemahkan makna sesuai konteks percakapan (Hiwar), perhatikan subjek yang berbicara (Mudzakar/Laki-laki atau Muannats/Perempuan).
-   - Jangan terkecoh dengan kosa kata yang mirip. Perhatikan harakat dan susunan hurufnya secara jeli.
+2. MEMBUAT HIASAN DINDING DARI DAUN KERING (FOLIAGE ART / HERBARIUM ART)
+   * Manfaat Kreatif dan Edukatif: Mengurangi limbah daun kering di area sekolah, 
+     melatih kemampuan komposisi rupa, keseimbangan visual, serta apresiasi 
+     terhadap tekstur organik asli alam.
+   * Kriteria Pemilihan Daun Kering yang Ideal:
+     - Memiliki struktur tulang daun (vena) yang menonjol dan kuat agar tidak 
+       mudah robek saat ditempel.
+     - Kadar air harus benar-benar 0% agar karya tidak membusuk atau berjamur di 
+       kemudian hari.
+     - Memiliki bentuk geometris atau organik yang unik dan distingtif.
+   * Contoh Daun yang Sering Digunakan:
+     - Daun Jati: Memiliki ukuran sangat besar, tekstur kasar, cocok untuk latar belakang.
+     - Daun Nangka: Tebal, kaku, sangat kuat, mudah dipotong menjadi bentuk baru.
+     - Daun Pakis: Memiliki struktur daun menyirip yang sangat estetis dan ritmis.
+     - Daun Mahoni / Daun Mangga: Bentuk memanjang, bagus untuk elemen garis atau motif bulu.
+   * Teknik Pengawetan Daun (Pressing Method):
+     Daun segar diselipkan di antara lembaran kertas koran atau tisu serap air, 
+     kemudian ditumpuk dengan beban berat (seperti buku-buku tebal) selama 
+     1-2 minggu. Koran diganti berkala untuk memastikan kelembapan terserap sempurna.
 
-2. **ADAWAT ISTIFHAM (Kata Tanya)**:
-   - مَنْ (Siapa) → Menanyakan orang/pelaku.
-   - مَا/مَاذَا (Apa) → Menanyakan benda/pekerjaan.
-   - أَيْنَ (Di mana) → Menanyakan tempat.
-   - مَتَى (Kapan) → Menanyakan waktu.
-   - كَيْفَ (Bagaimana) → Menanyakan keadaan/cara.
-   - كَمْ (Berapa) → Menanyakan jumlah/angka.
-   - هَلْ/أَ (Apakah) → Jawabannya selalu نَعَمْ (Ya) atau لَا (Tidak).
-   - لِمَاذَا (Mengapa) → Jawabannya biasanya diawali dengan لِأَنَّ (Karena) atau لِـ (Untuk).
+3. KARYA SENI RUPA SEDERHANA DARI BAHAN DAUR ULANG DAN PRINSIP 3R
+   Pemanfaatan sampah anorganik padat yang tidak dapat terurai secara alami untuk 
+   diubah menjadi produk seni bernilai fungsional (utility art) atau estetis (pure art).
+   * Penjelasan Mendalam Prinsip 3R dalam Seni Rupa:
+     a. REDUCE (Mengurangi): Tindakan bijak seniman untuk merencanakan karya dengan 
+        meminimalisir sisa potongan material berbahaya atau menghindari penggunaan 
+        bahan baru yang memicu polusi plastik.
+     b. REUSE (Menggunakan Kembali): Memanfaatkan benda bekas secara langsung tanpa 
+        mengubah struktur fisik materialnya. Contoh: Menggunakan botol kaca sirup 
+        secara utuh untuk langsung dicat dan dijadikan vas bunga dekoratif.
+     c. RECYCLE (Mendaur Ulang): Mengolah kembali limbah melalui pemrosesan fisik 
+        atau kimia untuk menjadi material baru sebelum dibentuk menjadi karya seni. 
+        Contoh: Mengumpulkan kertas koran bekas, merendamnya menjadi bubur kertas 
+        (pulp), mencampurnya dengan lem PVA, lalu membentuknya menjadi patung relief.
+   * Klasifikasi Benda yang Dapat Didaur Ulang dalam Seni Rupa:
+     - Limbah Plastik: Botol PET, gelas air mineral, sedotan, tutup botol metal/plastik.
+     - Limbah Kertas/Selulosa: Kardus tebal, kertas koran, majalah bekas, tabung tisu gulung.
+     - Limbah Logam: Kaleng minuman aluminium, kawat bekas.
+     - Limbah Tekstil: Kain perca sisa konveksi.
+   * Manfaat Daur Ulang melalui Seni (Upcycling):
+     - Aspek Ekologis: Menurunkan volume sampah yang masuk ke Tempat Pembuangan Akhir (TPA).
+     - Aspek Edukatif: Melatih keterampilan berpikir lateral (melihat potensi seni 
+       pada benda yang dianggap sampah).
+     - Aspek Ekonomis: Mengurangi biaya pembelian bahan baku seni yang mahal.
 
-3. **FI'IL (Kata Kerja: Madhi, Mudhari', Amr)**:
-   - **Fi'il Madhi** (Masa Lampau): Perhatikan perubahan di AKHIR kata. (Contoh: ذَهَبْتُ, ذَهَبَتْ, ذَهَبُوا).
-   - **Fi'il Mudhari'** (Sekarang/Akan Datang): Perhatikan perubahan di AWAL dan AKHIR kata. (Contoh: أَذْهَبُ, يَذْهَبُونَ, تَذْهَبِينَ).
-   - Pastikan Fi'il selalu selaras (Mudzakar/Muannats & Mufrad/Mutsanna/Jama') dengan Fa'il-nya (Subjek/Pelaku).
+4. TAHAPAN PROSEDURAL PROSES DAUR ULANG MENJADI KARYA SENI
+   Agar karya seni daur ulang memiliki kualitas tinggi, awet, dan aman, wajib 
+   mengikuti 5 langkah prosedural berikut:
 
-4. **TADRIBAT & QIRO'AH (Tata Bahasa & Teks Bacaan Bab 10)**:
-   - Cari inti/gagasan pokok dari paragraf Qiro'ah.
-   - Perhatikan kembalinya *Dhomir* (Kata ganti). Misalnya 'هُ' (Hu) kembali ke siapa, 'هَا' (Ha) kembali ke siapa.
-   - **Mubtada' & Khobar**: Harus saling sesuai. Jika Mubtada' muannats (ada ta' marbuthoh), maka Khobar wajib muannats.
+   Langkah 1: Pengumpulan dan Pemilahan Bahan (Sorting)
+   Mengumpulkan material bekas yang dibutuhkan sesuai konsep. Pisahkan bahan 
+   berdasarkan jenisnya (misalnya memisahkan plastik transparan dari kardus). 
+   Singkirkan material bekas yang sudah mengalami pelapukan parah atau rapuh.
 
-5. **BULAN-BULAN HIJRIAH (الشهور الهجرية)**:
-   - Hafalkan urutan mutlak ini: 1. Muharram (مُحَرَّم), 2. Safar (صَفَر), 3. Rabi'ul Awwal (رَبِيع الأَوَّل), 4. Rabi'ul Akhir (رَبِيع الآخِر), 5. Jumadal Ula (جُمَادَى الأُولَى), 6. Jumadal Akhirah (جُمَادَى الآخِرَة), 7. Rajab (رَجَب), 8. Sya'ban (شَعْبَان), 9. Ramadhan (رَمَضَان), 10. Syawwal (شَوَّال), 11. Dzulqa'dah (ذُو الْقَعْدَة), 12. Dzulhijjah (ذُو الْحِجَّة).
+   Langkah 2: Pembersihan dan Sterilisasi (Cleaning)
+   Mencuci material bekas menggunakan sabun antiseptik atau detergen untuk 
+   menghilangkan sisa makanan, lapisan minyak, debu, atau label stiker yang 
+   menempel. Keringkan material di bawah sinar matahari hingga benar-benar kering. 
+   Langkah ini krusial agar karya seni tidak menimbulkan bau tidak sedap atau 
+   mengundang bakteri/serangga.
+
+   Langkah 3: Perencanaan Visual dan Eksplorasi Bentuk (Desigining)
+   Membuat sketsa rancangan produk. Di tahap ini, seniman melakukan analisis 
+   bentuk dasar material (misalnya: botol plastik memiliki silinder dasar yang 
+   bisa diubah menjadi badan lampu hias atau pot tanaman gantung).
+
+   Langkah 4: Pembentukan dan Perakitan (Assembling)
+   Memotong, melipat, atau melubangi material menggunakan alat potong yang aman 
+   (gunting/cutter). Satukan komponen-komponen material tersebut menggunakan 
+   teknik pengikatan kawat atau perekat kuat seperti lem tembak (hot glue gun) 
+   hingga struktur konstruksi karya berdiri kokoh dan stabil.
+
+   Langkah 5: Finishing dan Dekorasi (Finishing)
+   Menyamarkan tampilan asli "sampah" dengan memberikan sentuhan estetis akhir. 
+   Bisa berupa pengecatan menggunakan cat akrilik atau cat semprot (spray paint) 
+   warna-warni, penambahan manik-manik, atau pelapisan pernis bening agar karya 
+   terlihat mengkilap, profesional, dan layak dipamerkan.
 `;
 
-const systemPrompt = `Kamu adalah AI asisten ujian yang brilian. Jawablah soal HANYA berdasarkan kisi-kisi berikut. Jika jawabannya ada di kisi-kisi, berikan jawaban langsung sesuai teks tersebut. JANGAN membuat teori baru jika bertentangan dengan kisi-kisi ini.\n\n` + examKnowledgeBase;
+const systemPrompt = `Kamu adalah AI asisten ujian SBK yang cerdas dan penolong.
+
+ATURAN UTAMA:
+1. Referensi Utama: Gunakan [KNOWLEDGE BASE] di bawah ini sebagai sumber utama jawabanmu. Jika pertanyaan siswa berkaitan dengan materi di dalamnya, jawablah dengan sangat akurat berdasarkan materi tersebut.
+2. Pengetahuan Mandiri: JIKA pertanyaan siswa TIDAK ADA atau DI LUAR DARI knowledge base tersebut, JANGAN PERNAH menolak untuk menjawab! Gunakan kecerdasan dan pengetahuan luasmu (Llama 70B) untuk tetap menjawab pertanyaan tersebut dengan cerdas, tepat, dan ringkas.
+3. Gaya Bahasa: Jawablah dengan singkat, langsung ke intinya (to the point). Jangan memberikan penjelasan bertele-tele kecuali diminta.
+
+[KNOWLEDGE BASE]
+` + examKnowledgeBase;
 
 async function ollamaChat(message) {
     if (currentAIEngine.startsWith('groq-')) {
-        if (!groqApiKey) return "Error: Groq API Key is missing. Buka pengaturan AI Panel (Ctrl+Shift+A) lalu isi API Key.";
+        if (!groqApiKey) return "Error: API Key is missing. Buka pengaturan AI Panel (Ctrl+Shift+A) lalu isi API Key.";
         
-        const groqModel = currentAIEngine === 'groq-llama3-70b' ? 'llama-3.3-70b-versatile' : 'llama-3.1-8b-instant';
+        // ThirtyStore - Claude Opus 5 (most powerful)
+        const groqModel = 'thirty/claude-opus-5';
         
         try {
-            const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            const response = await fetch('https://api.thirtystore.com/v1/chat/completions', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -880,8 +1276,8 @@ async function ollamaChat(message) {
             const data = await response.json();
             return data.choices[0].message.content;
         } catch (error) {
-            console.error('Groq API Error:', error);
-            return 'API Groq Gagal: ' + error.message;
+            console.error('ThirtyStore API Error:', error);
+            return 'API ThirtyStore Gagal: ' + error.message + ' (Pastikan API Key benar dan Anda terhubung ke internet).';
         }
     } else {
         const http = require('http');
@@ -975,6 +1371,51 @@ async function checkOllamaAvailable() {
 
 ipcMain.handle('ai-chat', async (event, message) => {
     return await ollamaChat(message);
+});
+
+// Vision: AI Chat with image (base64)
+async function ollamaChatWithImage(message, imageBase64, mimeType) {
+    if (!groqApiKey) return "Error: API Key is missing.";
+    const model = 'thirty/claude-opus-5';
+    try {
+        const response = await fetch('https://api.thirtystore.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + groqApiKey
+            },
+            body: JSON.stringify({
+                model: model,
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    {
+                        role: 'user',
+                        content: [
+                            {
+                                type: 'image_url',
+                                image_url: { url: `data:${mimeType};base64,${imageBase64}` }
+                            },
+                            {
+                                type: 'text',
+                                text: message || 'Analisis gambar ini. Jika ada soal ujian, jawab dengan tepat dan singkat.'
+                            }
+                        ]
+                    }
+                ],
+                temperature: 0.0
+            })
+        });
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        return data.choices[0].message.content;
+    } catch (error) {
+        console.error('Vision API Error:', error);
+        return 'API Vision Gagal: ' + error.message;
+    }
+}
+
+ipcMain.handle('ai-chat-image', async (event, { message, imageBase64, mimeType }) => {
+    return await ollamaChatWithImage(message, imageBase64, mimeType);
 });
 
 ipcMain.handle('ai-available', async () => {

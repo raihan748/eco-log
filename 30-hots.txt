@@ -1,0 +1,184 @@
+1. Sebuah robot eksplorasi bermassa 50 kg bergerak di permukaan planet fiktif dengan gaya dorong motor konstan 600 N ke arah Timur. Namun, atmosfer planet yang ekstrem menghasilkan gaya hambat angin yang berubah secara linier terhadap jarak, dirumuskan sebagai F_angin = 20x (di mana x adalah posisi dalam meter). Selain itu, permukaan planet memiliki material magnetik yang memberikan gaya tarikan konstan sebesar 150 N ke arah Barat. Jika robot bergerak dari posisi x = 0 meter hingga x = 10 meter, berapakah total usaha mekanik yang dilakukan oleh seluruh gaya yang bekerja pada robot tersebut?
+A. 1.500 Joule
+B. 3.500 Joule
+C. 4.500 Joule
+D. 5.500 Joule
+
+2. Dua buah mesin magnetik induksi, Mesin Alpha dan Mesin Beta, digunakan untuk menggeser sebuah inti reaktor nuklir seberat 5.000 N melintasi rel khusus sepanjang 8 meter. Mesin Alpha menarik ke kanan dengan gaya yang meluruh secara eksponensial mulai dari 800 N hingga berakhir di 400 N (rata-rata gaya bekerja 600 N). Pada saat yang sama, Mesin Beta mendorong ke kanan dengan gaya konstan 500 N, namun sistem pendingin rel mengalami kebocoran yang menciptakan gaya gesek viskos melawan arah gerak sebesar 300 N pada 4 meter pertama, dan meningkat menjadi 600 N pada 4 meter terakhir. Analisis total usaha bersih yang diterima oleh inti reaktor tersebut adalah...
+A. 8.000 Joule pada 4 meter pertama, 0 Joule pada 4 meter terakhir.
+B. 3.200 Joule untuk seluruh lintasan 8 meter.
+C. 5.600 Joule untuk seluruh lintasan 8 meter.
+D. Reaktor tidak berpindah karena gaya gesek akhir melebihi gaya dorong Mesin Beta.
+
+3. Sebuah sistem katrol ganda digunakan pada derek pelabuhan untuk mengangkat kontainer bermassa 2.000 kg. Mesin derek memberikan gaya tegangan tali ke atas sebesar 22.000 N. Pada waktu yang bersamaan, hembusan angin vertikal dari bawah memberikan gaya angkat tambahan pada kontainer sebesar 2.000 N. Jika percepatan gravitasi adalah 10 m/s2 dan kontainer terangkat vertikal sejauh 15 meter, berapakah total usaha resultan yang mengubah energi kinetik kontainer tersebut?
+A. 30.000 Joule
+B. 60.000 Joule
+C. 300.000 Joule
+D. 360.000 Joule
+
+4. Dalam skala mikroskopis, protein motorik bernama Kinesin bertugas mengangkut vesikel (kantong sel) dengan cara "berjalan" melintasi jalur mikrotubulus di dalam sitoplasma sel tubuh manusia. Kinesin menggunakan energi kimia dari hidrolisis 1 molekul ATP untuk menghasilkan gaya mekanik sebesar 6 pikoNewton (6 x 10^-12 N) dan melangkah sejauh 8 nanometer (8 x 10^-9 m) per langkah. Berdasarkan definisi usaha dalam fisika mekanika, manakah pernyataan yang paling tepat mengenai peristiwa biologis ini?
+A. Kinesin tidak melakukan usaha mekanik karena seluruh energinya habis diserap oleh cairan sitoplasma yang kental (viskos).
+B. Usaha mekanik murni dilakukan oleh Kinesin sebesar 4,8 x 10^-20 Joule per satu langkah karena terjadi gaya searah perpindahan objek.
+C. Usaha Kinesin bernilai negatif karena ia bergerak melawan gradien konsentrasi sel secara konstan.
+D. Usaha yang terjadi bernilai nol karena vesikel pada akhirnya akan melebur kembali dengan membran sel asal.
+
+5. Evaluasilah empat fenomena teknologi tingkat tinggi berikut:
+(1) Sebuah satelit mata-mata mengorbit bumi pada lintasan lingkaran sempurna di ruang hampa udara dengan kecepatan konstan 7 km/s.
+(2) Medan magnet kuat dalam mesin MRI menahan inti atom hidrogen pasien agar tetap tegak lurus searah medan magnet tanpa bergeser selama 30 menit.
+(3) Batang kendali (control rod) reaktor nuklir diturunkan perlahan sedalam 2 meter melawan tekanan uap air tinggi untuk meredam reaksi fisi.
+(4) Partikel elektron dalam akselerator CERN dipaksa berbelok melingkar oleh magnet pembelok (bending magnet) berdaya tinggi.
+Fenomena yang terbukti melakukan usaha mekanik AKTIF bernilai TIDAK sama dengan nol terhadap objek targetnya adalah...
+A. (1) dan (2)
+B. (3) saja
+C. (3) dan (4)
+D. (1) dan (4)
+
+6. Sebuah mobil otonom diprogram untuk menguji efisiensi baterainya pada lintasan uji coba tertutup. Mobil bergerak dari titik pusat (0,0) ke arah koordinat (6, 0) meter dengan gaya dorong mesin 200 N, kemudian berbelok tajam menuju koordinat (6, 8) meter dengan gaya dorong meningkat menjadi 300 N. Tepat di titik tersebut, sistem GPS mengalami *glitch* dan memaksa mobil bergerak lurus kembali ke titik awal (0,0) dengan gaya konstan 150 N. Jika seluruh lintasan diasumsikan horizontal tanpa gesekan, berapakah total usaha yang dilakukan oleh gaya dorong mesin mobil sepanjang lintasan totalnya?
+A. 1.500 Joule
+B. 3.600 Joule
+C. 5.100 Joule
+D. 6.600 Joule
+
+7. Sebuah partikel bermuatan listrik digerakkan oleh medan listrik eksternal melintasi lintasan berbentuk spiral tiga dimensi dari dasar reaktor menuju puncak. Jarak total lintasan melingkar yang ditempuh partikel adalah 150 meter, namun jika diukur menggunakan garis lurus proyeksi dari titik awal ke titik akhir (perpindahan netto), jaraknya hanya 12 meter ke arah vertikal. Jika medan listrik memberikan gaya konstan searah dengan sumbu vertikal sebesar 50 N, berapakah usaha total yang dilakukan oleh medan listrik terhadap partikel tersebut?
+A. 7.500 Joule
+B. 3.750 Joule
+C. 600 Joule
+D. 0 Joule
+
+8. Sebuah proyek megastruktur merancang sistem peluncur massa mekanis (mass driver) di bulan. Sebuah wahana bermassa 1.000 kg ditarik pada ketapel pegas raksasa dengan konstanta pegas K = 5.000 N/m. Pegas tersebut ditekan sejauh 20 meter dari posisi setimbangnya. Akibat gangguan tektonik bulan, sesaat sebelum diluncurkan, pengunci ketapel longgar sehingga pegas kembali ke posisi setimbang namun hanya sempat melepaskan wahana dengan 40% dari total energi potensial elastis yang tersimpan. Berapakah Energi Kinetik wahana tersebut saat meluncur keluar?
+A. 200.000 Joule
+B. 400.000 Joule
+C. 600.000 Joule
+D. 1.000.000 Joule
+
+9. Evaluasilah efisiensi teknologi Pembangkit Listrik Tenaga Air "Pumped Storage" (Penyimpanan Pompa). Pada siang hari saat beban listrik rendah, air dipompa dari waduk bawah ke waduk atas setinggi 200 meter. Pada malam hari saat beban puncak, air dialirkan kembali ke bawah untuk memutar turbin. Jika efisiensi generator pompa saat menaikkan air adalah 80% dan efisiensi turbin saat menghasilkan listrik kembali adalah 75%, berapakah total energi listrik yang berhasil diperoleh kembali dari setiap 10.000 kg air yang dijatuhkan? (g = 10 m/s2)
+A. 12.000.000 Joule
+B. 15.000.000 Joule
+C. 16.000.000 Joule
+D. 20.000.000 Joule
+
+10. Sebuah kapsul atmosfer bermassa 500 kg dijatuhkan dari stratosfer pada ketinggian 40 km di atas permukaan bumi. Selama jatuh bebas, gesekan udara dengan kerapatan atmosfer yang berubah-ubah mengubah sebagian energi potensial gravitasi menjadi energi termal (panas). Tepat pada ketinggian 10 km dari tanah, kecepatan kapsul tercatat konstan (terminal velocity) sebesar 100 m/s. Evaluasilah berapa besar energi potensial awal yang telah hilang menjadi energi termal (disipasi panas) semenjak awal dijatuhkan hingga mencapai ketinggian 10 km tersebut? (Asumsikan g konstan = 10 m/s2)
+A. 150.000.000 Joule
+B. 147.500.000 Joule
+C. 50.000.000 Joule
+D. 2.500.000 Joule
+
+11. Pada sistem superkomputer kuantum yang digunakan untuk memecahkan enkripsi siber tingkat tinggi, panas ekstrem yang dihasilkan oleh mikrokontroler diredam menggunakan modul Thermo-Electric Cooler (TEC) berbasis efek Peltier. Sistem ini menyerap energi kalor langsung dari permukaan silikon chip, mengubahnya kembali menjadi arus listrik searah (DC), lalu mengalirkan sisa energinya ke sistem pendingin radiator cair yang digerakkan oleh pompa mekanis. Urutan transformasi energi yang paling presisi menggambarkan aliran energi utama dari pemrosesan data hingga pembuangan akhir adalah...
+A. Energi Kimia -> Energi Listrik -> Energi Kinetik Elektron -> Energi Komputasi.
+B. Energi Listrik -> Energi Kalor (Chip) -> Energi Listrik (TEC) -> Energi Kinetik (Pompa) -> Energi Termal Lapisan Fluida.
+C. Energi Magnetik -> Energi Kinetik -> Energi Potensial Mikro -> Energi Bunyi Radiator.
+D. Energi Listrik -> Energi Komputasi Kuantum -> Energi Mekanik Fluida -> Energi Radiasi Sinar-X.
+
+12. Kereta Maglev (Magnetic Levitation) melaju tanpa menyentuh rel memanfaatkan gaya tolak-menolak magnet superkonduktor. Saat kereta melaju pada kecepatan 500 km/jam dan memasuki terowongan hampa udara parsial, sistem pengereman darurat diaktifkan dengan membalik polaritas medan magnet (Electromagnetic Braking). Analisis perubahan energi utama yang terjadi pada fase pengereman ekstrem ini adalah...
+A. Energi Kinetik makro kereta -> Energi Medan Magnetik -> Arus Induksi Eddy -> Energi Kalor pada rel konduktor.
+B. Energi Mekanik -> Energi Potensial Gravitasi -> Energi Kimia Baterai magnetik.
+C. Energi Kinetik -> Energi Gesekan Udara -> Energi Bunyi Ultrasonik.
+D. Energi Magnetik -> Energi Kinetik Elektron -> Energi Mekanik Putaran Poros.
+
+13. Sebuah sistem mekanis pada lengan robot industri menggunakan konfigurasi tuas gabungan (compound lever). Tuas Pertama (jenis ketiga) menerima gaya kuasa dari hidrolik sebesar 1.200 N dengan panjang lengan kuasa 0,2 meter dan lengan beban 0,6 meter. Ujung lengan beban tuas pertama ini menekan langsung ujung lengan kuasa Tuas Kedua (jenis kedua) yang memiliki panjang lengan kuasa total 1 meter dan lengan beban 0,2 meter. Berapakah gaya angkat maksimal yang dapat dihasilkan oleh ujung luar Tuas Kedua untuk mengangkat komponen berat?
+A. 400 N
+B. 800 N
+C. 2.000 N
+D. 4.000 N
+
+14. Dalam biomekanika olahraga, saat seorang atlet basket melakukan lompatan vertikal, kompleks otot betis (gastrocnemius) menarik tulang tumit ke atas, menciptakan tuas jenis kedua pada kaki. Titik tumpu berada pada sendi jari kaki yang menempel di lantai, beban berupa berat seluruh tubuh bertumpu pada sendi pergelangan kaki, dan kuasa diberikan oleh tarikan otot betis. Jika jarak dari jari kaki ke pergelangan kaki adalah 15 cm, dan jarak dari pergelangan kaki ke tumit belakang adalah 5 cm, berapakah gaya minimal yang harus dihasilkan otot betis untuk mengangkat tubuh atlet yang beratnya 800 N?
+A. 200 N
+B. 600 N
+C. 800 N
+D. 1.066 N
+
+15. Sebuah batang besi homogen non-seragam sepanjang 3 meter memiliki berat total 600 N, namun karena salah satu ujungnya lebih tebal, titik berat (pusat massa) batang tidak berada di tengah, melainkan berjarak 1 meter dari ujung tebal tersebut. Batang ini akan digunakan sebagai tuas jenis pertama untuk mengangkat sebongkah batu seberat 1.800 N. Jika ujung tebal diletakkan di bawah batu sebagai lengan beban sepanjang 0,5 meter, tepat di manakah tumpuan harus diletakkan agar batang berada dalam ekuilibrium (setimbang) saat ujung tipisnya ditekan?
+A. Tumpuan harus digeser mendekati ujung tipis sejauh 0,75 meter dari pusat massa.
+B. Tumpuan harus diletakkan tepat pada jarak 0,5 meter dari ujung tebal, memanfaatkan berat batang itu sendiri untuk membantu gaya kuasa.
+C. Tumpuan diletakkan di tengah-tengah batang (1,5 meter dari kedua ujung).
+D. Sistem tidak akan pernah setimbang karena letak pusat massa berada di dalam lengan beban.
+
+16. Sebuah gelombang mekanik merambat dari medium batuan basalt padat masuk ke dalam medium sedimen tanah liat jenuh air. Diketahui frekuensi gelombang konstan sebesar 25 Hz. Saat memasuki sedimen tanah liat, cepat rambat gelombang berkurang drastis menjadi sepertiga dari kecepatan awalnya di batuan basalt. Analisis yang paling tepat mengenai karakteristik fisik gelombang tersebut di dalam medium sedimen adalah...
+A. Periode gelombang meningkat tiga kali lipat, menyebabkan panjang gelombangnya tetap konstan.
+B. Panjang gelombang (lambda) menyusut menjadi sepertiga dari panjang gelombang awal, sedangkan periodenya tetap 0,04 sekon.
+C. Amplitudo gelombang otomatis menjadi nol karena gelombang mekanik tidak dapat merambat di tanah liat yang lunak.
+D. Gelombang mengalami pembalikan fase total yang melipatgandakan frekuensi gelombang menjadi 75 Hz.
+
+17. Di fasilitas pengujian kedirgantaraan, sebuah sensor menangkap superposisi (perpaduan) dua buah gelombang transversal yang merambat pada serat karbon struktural. Gelombang A memiliki persamaan simpangan dengan amplitudo 4 mm, dan Gelombang B memiliki amplitudo 3 mm. Jika kedua gelombang tersebut bertemu pada satu titik dalam kondisi berbeda fase tepat 180 derajat (saling berlawanan fase), bagaimanakah dampak mekanisnya terhadap material tersebut?
+A. Terjadi interferensi konstruktif yang menghasilkan amplitudo total sebesar 7 mm, meningkatkan risiko keretakan material.
+B. Kedua gelombang saling melenyapkan secara sempurna sehingga amplitudo resultan menjadi 0 mm.
+C. Terjadi interferensi destruktif parsial yang menghasilkan amplitudo sisa sebesar 1 mm pada titik pertemuan tersebut.
+D. Frekuensi gelombang akan berlipat ganda karena perbedaan fase memaksa medium bergetar lebih cepat.
+
+18. Sebuah sensor piezoelektrik pada mesin turbin jet mendeteksi osilasi komponen mikro yang bergetar dengan periode T = 2 x 10^-5 sekon. Akibat kegagalan pelumasan, temperatur komponen meningkat tajam, memicu pemuaian yang menyebabkan frekuensi getaran mikro tersebut menurun sebesar 10 kiloHertz (10.000 Hz). Berapakah nilai periode baru dari getaran komponen turbin tersebut setelah mengalami kerusakan?
+A. 2,5 x 10^-5 sekon
+B. 4,0 x 10^-5 sekon
+C. 1,0 x 10^-4 sekon
+D. 5,0 x 10^-5 sekon
+
+19. Dua buah sistem osilator mekanis, Pendulum A dan Pendulum B, disinkronisasikan. Pendulum A menyelesaikan 300 getaran dalam waktu yang sama saat Pendulum B menyelesaikan 120 getaran. Jika diketahui frekuensi Pendulum B adalah 20 Hz, analisis hubungan periode kedua pendulum tersebut yang paling akurat adalah...
+A. Periode Pendulum A adalah 2,5 kali lebih lama daripada periode Pendulum B.
+B. Periode Pendulum A adalah 0,02 sekon, yang nilainya sepertiga dari periode Pendulum B.
+C. Periode Pendulum A adalah 0,02 sekon, sedangkan periode Pendulum B adalah 0,05 sekon.
+D. Kedua pendulum memiliki frekuensi yang sama karena terikat dalam satu sistem sinkronisasi intersfer.
+
+20. Sebuah kapal selam militer berada statis di zona laut dalam (kedalaman tidak diketahui). Kapal selam memancarkan pulsa sonar ultrasonik secara sferis (ke segala arah). Sinyal pantulan pertama diterima kembali dari dinding palung laut di sebelah kanan setelah 2,4 sekon. Sinyal pantulan kedua diterima dari dasar laut tepat di bawah kapal selam setelah 3,6 sekon. Jika cepat rambat bunyi di air laut dalam tersebut dipengaruhi suhu dingin menjadi 1.480 m/s, berapakah jarak lurus diagonal terpendek dari posisi kapal selam ke sudut pertemuan antara dinding palung dan dasar laut tersebut (Gunakan analisis vektor geometri)?
+A. 1.776 meter
+B. 2.664 meter
+C. 3.201 meter
+D. 4.440 meter
+
+21. Dalam teknologi eksplorasi minyak bumi, metode *Seismic Reflection Profiling* menggunakan gelombang bunyi buatan berenergi tinggi yang ditembakkan ke dalam kerak bumi. Gelombang tersebut akan memantul kembali setiap kali menembak batas antar lapisan batuan yang berbeda kerapatannya. Jika gelombang pantul dari lapisan batuan dalam (mengandung minyak) terdeteksi kembali sangat terlambat namun memiliki amplitudo yang sangat lemah, analisis fisik yang paling tepat mengenai struktur bawah permukaan tanah tersebut adalah...
+A. Lapisan batuan atas bersifat sangat padat sehingga mempercepat laju bunyi dan memantulkannya tanpa sisa.
+B. Lapisan batuan dalam memiliki nilai impedansi akustik yang sangat rendah atau bersifat porus (berongga menyerap bunyi), sehingga sebagian besar energi gelombang diteruskan (dibiaskan) atau diredam, dan menyisakan sedikit energi untuk dipantulkan.
+C. Gelombang bunyi telah berubah menjadi gelombang elektromagnetik akibat tekanan tinggi di dalam bumi.
+D. Waktu rambat yang lama membuktikan bahwa bumi bagian dalam tidak memiliki medium partikel (hampa udara).
+
+22. Di laboratorium material maju, sebuah sampel gas misterius diestraksi dari sisa meteorit. Berdasarkan analisis spektroskopi, zat tersebut memiliki karakteristik: "Tersusun atas partikel-partikel bermassa sama yang masing-masing partikelnya mengandung dua atom super-berat yang identik, terikat kuat oleh ikatan kovalen non-polar, dan tidak dapat dipisahkan lagi menjadi zat lain melalui reaksi kimia sederhana." Zat misterius tersebut paling valid diklasifikasikan sebagai...
+A. Molekul Senyawa Gas ideal
+B. Campuran Homogen Unsur monoatomik
+C. Molekul Unsur Diatomik
+D. Gas Mulia berstruktur poliatomik
+
+23. Karakteristik konduktivitas listrik pada material Graphene (lembaran tipis atom karbon) ditentukan oleh susunan orbital elektron valensinya. Berbeda dengan intan yang sama-sama tersusun dari atom karbon namun bersifat isolator, setiap atom karbon pada Graphene hanya berikatan kovalen dengan tiga atom karbon lainnya dalam bidang datar segi enam tunggal. Struktur molekul ini menyisakan satu elektron bebas per atom karbon pada kulit terluarnya. Analisis dampak dari karakteristik molekul ini adalah...
+A. Graphene memiliki massa atom relatif yang berubah-ubah seiring waktu.
+B. Graphene menjadi sangat rapuh karena kekurangan ikatan antar elektron di inti atom.
+C. Elektron bebas tersebut bertindak sebagai pembawa muatan mobile yang membuat Graphene memiliki konduktivitas listrik luar biasa tinggi melebihi tembaga.
+D. Jarak antar inti atom karbon menjauh secara ekstrem dan mengubah wujud karbon menjadi molekul gas tak terlihat.
+
+24. Struktur molekul air berat (Deuterium Oksida, D2O) yang digunakan sebagai moderator pada reaktor nuklir memiliki perbedaan densitas (massa jenis) yang lebih tinggi dibandingkan air biasa (H2O). Secara kimiawi, atom Deuterium memiliki jumlah proton yang sama dengan Hidrogen biasa, namun memiliki tambahan satu neutron di dalam inti atomnya. Manakah analisis mengenai karakteristik molekul D2O yang paling tepat?
+A. D2O memiliki sifat kimia yang berbeda total dari H2O karena jumlah elektron valensinya bertambah menjadi dua kali lipat.
+B. Massa molekul relatif D2O lebih besar daripada H2O, namun konfigurasi elektron terluar dan geometri ikatannya tetap sama dengan H2O standar.
+C. Ikatan kovalen antara Oksigen dan Deuterium berubah menjadi ikatan ionik akibat interaksi gaya nuklir kuat dari neutron tambahan.
+D. D2O tidak dapat membeku pada suhu 0 derajat Celcius karena neutron menghalangi pergerakan partikel molekul.
+
+25. Sebuah penelitian hidrogeologi di daerah karst (pegunungan kapur) menemukan sistem hidrosfer yang unik. Air hujan yang meresap (infiltrasi) melalui rekahan batu kapur masuk ke dalam lapisan batuan impermeabel bawah, membentuk jaringan sungai bawah tanah yang mengalir deras. Namun, di beberapa titik terdalam, air tanah tertekan ini terpanaskan oleh intrusi magma dangkal dan menyembur kembali ke permukaaan melalui rekahan vertikal sebagai geyser. Komponen hidrosfer yang terlibat dalam siklus transisi daratan ini secara berurutan adalah...
+A. Rawa -> Air Tanah Dangkal (Freatik) -> Gletser -> Danau.
+B. Presipitasi -> Infiltrasi -> Akuifer Tertekan (Artesis) -> Sistem Hidrotermal Aliran Permukaan.
+C. Air Laut -> Evaporasi -> Sungai -> Air Tanah Vadose.
+D. Gletser -> Kondensasi -> Laut -> Rawa.
+
+26. Evaluasilah dampak masif pelelehan gletser benua di Greenland akibat pemanasan global terhadap sirkulasi termohalin (sabuk arus laut global). Gletser mencair melepaskan jutaan kubik air tawar dingin langsung ke Samudra Atlantik Utara yang bersalinitas (kadar garam) tinggi. Berdasarkan mekanika fluida dan karakteristik hidrosfer, mengapa fenomena ini dapat menghentikan arus laut global?
+A. Air tawar dari gletser memiliki densitas (massa jenis) yang jauh lebih rendah daripada air laut asin, sehingga ia menolak untuk tenggelam di kutub. Hal ini memutus siklus sirkulasi vertikal air laut dalam yang menggerakkan sabuk arus global.
+B. Air tawar dari gletser langsung membeku saat menyentuh air laut, menutup seluruh permukaan samudra secara permanen.
+C. Salinitas air laut yang meningkat drastis akibat pencairan es mempercepat laju evaporasi secara ekstrem di kutub.
+D. Massa gletser yang hilang mengurangi gaya gravitasi bumi di wilayah utara, memicu air laut mengalir ke ruang angkasa.
+
+27. Di wilayah tundra Siberia, terdapat fenomena danau thermokarst. Danau ini terbentuk karena mencairnya lapisan es abadi di bawah tanah (permafrost) akibat kenaikan suhu permukaan. Ketika permafrost mencair, tanah di atasnya ambles membentuk cekungan luas yang langsung terisi oleh air tawar sisa pencairan es tersebut. Komponen hidrosfer ini memicu pelepasan gas metana masif yang terperangkap jutaan tahun di dalam tanah. Berdasarkan deskripsi struktur bumi, danau ini dikategorikan sebagai...
+A. Waduk buatan manusia pada lapisan mantel bumi.
+B. Danau glasial musiman yang merusak kestabilan litosfer atas (kerak bumi).
+C. Sistem air tanah artesis yang bermuara langsung di hidrosfer laut.
+D. Rawa payau yang terbentuk akibat intrusi air laut ke dalam astenosfer.
+
+28. Sebuah gempa bumi berkekuatan ekstrem terjadi di zona penunjangan (subduksi) bawah laut lepas pantai. Stasiun seismologi mencatat bahwa hiposentrum gempa berada pada kedalaman 600 km di dalam mantel bumi (Deep-focus earthquake). Meskipun magnitudo gempa tercatat sangat tinggi (Mw 8.2), kerusakan bangunan di daratan terdekat ternyata relatif minimal dan tidak memicu terjadinya tsunami. Analisis geofisika yang paling logis untuk mengevaluasi peristiwa ini adalah...
+A. Gelombang seismik tidak dapat merambat melalui mantel bumi karena mantel berwujud cair sempurna.
+B. Kedalaman hiposentrum yang sangat dalam menyebabkan energi gelombang seismik mengalami atenuasi (peredaman dan penyerapan energi) yang sangat besar oleh lapisan batuan mantel sebelum mencapai permukaan, serta tidak terjadi deformasi vertikal mendadak pada dasar laut yang dapat memicu tsunami.
+C. Gempa bumi dalam hanya memancarkan gelombang elektromagnetik yang tidak berinteraksi dengan struktur bangunan fisik manusia.
+D. Tekanan air samudra yang tinggi di atas zona subduksi menekan gelombang gempa agar kembali masuk ke inti bumi.
+
+29. Kejadian gempa bumi di Kota Y memicu fenomena pergeseran tanah lateral (lateral spreading) gabungan dari likuifaksi ekstrem. Wilayah yang mengalami kerusakan terparah adalah pemukiman yang dibangun di atas lahan reklamasi pantai dengan fondasi tiang pancang pendek. Evaluasilah mengapa struktur mekanis bangunan atas gagal total menahan guncangan gempa bumi dalam kondisi geologis tersebut!
+A. Gelombang primer mengubah struktur kimia tiang pancang beton menjadi pasir cair dalam hitungan detik.
+B. Getaran gempa menaikkan tekanan air pori di lapisan pasir pantai jenuh air, menghilangkan kekuatan geser tanah sehingga tanah berperilaku seperti lumpur cair. Akibat tiang pancang tidak mencapai batuan keras (bedrock) di bawahnya, fondasi kehilangan daya dukung lateral dan bangunan runtuh akibat pergeseran tanah ke arah laut.
+C. Air laut naik ke daratan secara kapiler dan melarutkan seluruh fondasi semen bangunan.
+D. Gempa bumi membalikkan kutub magnet bumi lokal secara mendadak, menciptakan gaya tolak mekanis pada struktur besi bangunan.
+
+30. Sistem sensor satelit geodesi mendeteksi adanya akumulasi regangan (strain) yang sangat tinggi di sepanjang Sesar Sumatera (patahan geser/strike-slip). Batuan di sepanjang jalur patahan tersebut terkunci rapat akibat gaya gesek batuan yang sangat tinggi, namun lempeng tektonik di bawahnya terus bergerak 5 cm per tahun. Berdasarkan prinsip hukum elastisitas fisika dan geologi struktural, evaluasilah risiko bencana apa yang sedang mengancam wilayah tersebut dalam jangka panjang!
+A. Batuan akan terus melar secara fleksibel tanpa batas tanpa memicu gempa bumi sama sekali.
+B. Energi mekanik dari pergerakan lempeng terus disimpan sebagai energi potensial elastis pada batuan sesar. Ketika regangan melampaui batas elastisitas dan kekuatan geser maksimum batuan, batuan akan patah mendadak (brittle failure), melepaskan seluruh energi secara instan dalam wujud gempa tektonik darat dangkal yang sangat merusak.
+C. Jalur patahan tersebut akan meleleh menjadi jalur vulkanik baru yang mengeluarkan lava dingin.
+D. Tekanan tektonik yang terkunci akan memaksa daratan Pulau Sumatera terangkat vertikal naik sejauh 50 meter ke atmosfer.

@@ -1,7 +1,11 @@
 # Dependencies
 node_modules/
 dist/
+dist-baru/
 out/
+
+# Archives & large build artifacts
+*.zip
 
 # Logs
 *.log
@@ -10,14 +14,6 @@ npm-debug.log*
 # OS Files
 .DS_Store
 Thumbs.db
-
-# Test & scratch files
-test-*.js
-test_*.js
-adv-soal.txt
-30-hots.txt
-30-hots-term-results.txt
-*.txt
 
 # Electron builder cache
 .cache/

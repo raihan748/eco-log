@@ -1,0 +1,120 @@
+Soal 1:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 2:
+Raw AI Output: B.
+Ekstraksi: B
+
+Soal 3:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 4:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 5:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 6:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 7:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 8:
+Raw AI Output: C.
+Ekstraksi: C
+
+Soal 9:
+Raw AI Output: C.
+Ekstraksi: C
+
+Soal 10:
+Raw AI Output: B
+Ekstraksi: B
+
+Soal 11:
+Raw AI Output: A
+Ekstraksi: A
+
+Soal 12:
+Raw AI Output: A
+Ekstraksi: A
+
+Soal 13:
+Raw AI Output: D.
+Ekstraksi: D
+
+Soal 14:
+Raw AI Output: D
+Ekstraksi: D
+
+Soal 15:
+Raw AI Output: B
+Ekstraksi: B
+
+Soal 16:
+Raw AI Output: B
+Ekstraksi: B
+
+Soal 17:
+Raw AI Output: A
+Ekstraksi: A
+
+Soal 18:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 19:
+Raw AI Output: A
+Ekstraksi: A
+
+Soal 20:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 21:
+Raw AI Output: B.
+Ekstraksi: B
+
+Soal 22:
+Raw AI Output: D.
+Ekstraksi: D
+
+Soal 23:
+Raw AI Output: C
+Ekstraksi: C
+
+Soal 24:
+Raw AI Output: B
+Ekstraksi: B
+
+Soal 25:
+Raw AI Output: B.
+Ekstraksi: B
+
+Soal 26:
+Raw AI Output: A
+Ekstraksi: A
+
+Soal 27:
+Raw AI Output: B.
+Ekstraksi: B
+
+Soal 28:
+Raw AI Output: B
+Ekstraksi: B
+
+Soal 29:
+Raw AI Output: B.
+Ekstraksi: B
+
+Soal 30:
+Raw AI Output: B
+Ekstraksi: B
+

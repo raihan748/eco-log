@@ -8,6 +8,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const scanBtn = document.getElementById('ai-scan-btn');
     const lockdownBtn = document.getElementById('ai-lockdown-btn');
     const messages = document.getElementById('ai-messages');
+    const imgBtn = document.getElementById('ai-img-btn');
+    const imgInput = document.getElementById('ai-img-input');
+    const imgPreview = document.getElementById('ai-img-preview');
+    const imgThumb = document.getElementById('ai-img-thumb');
+    const imgClear = document.getElementById('ai-img-clear');
+
+    // State gambar yang dipilih
+    let currentImageBase64 = null;
+    let currentImageMime = null;
+
+    // Tombol gambar → buka file picker
+    imgBtn.addEventListener('click', () => imgInput.click());
+
+    // File dipilih → convert ke base64
+    imgInput.addEventListener('change', () => {
+        const file = imgInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const dataUrl = e.target.result;
+            // dataUrl = "data:image/png;base64,XXXX"
+            const parts = dataUrl.split(',');
+            currentImageBase64 = parts[1];
+            currentImageMime = file.type || 'image/jpeg';
+            imgThumb.src = dataUrl;
+            imgPreview.style.display = 'flex';
+            imgBtn.classList.add('has-image');
+        };
+        reader.readAsDataURL(file);
+        imgInput.value = ''; // reset supaya bisa pilih file yang sama lagi
+    });
+
+    // Hapus gambar
+    imgClear.addEventListener('click', () => {
+        currentImageBase64 = null;
+        currentImageMime = null;
+        imgThumb.src = '';
+        imgPreview.style.display = 'none';
+        imgBtn.classList.remove('has-image');
+    });
 
     closeBtn.addEventListener('click', () => {
         ipcRenderer.send('hide-ai-panel');
@@ -88,15 +128,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function sendMessage() {
         const text = input.value.trim();
-        if (!text) return;
+        if (!text && !currentImageBase64) return;
+
+        const displayText = currentImageBase64
+            ? (text ? `🖼️ ${text}` : '🖼️ Analisis gambar ini')
+            : text;
 
         input.value = '';
         sendBtn.disabled = true;
-        addMessage(text, true);
+        addMessage(displayText, true);
         addTyping();
 
         try {
-            const response = await ipcRenderer.invoke('ai-chat', text);
+            let response;
+            if (currentImageBase64) {
+                response = await ipcRenderer.invoke('ai-chat-image', {
+                    message: text || 'Analisis gambar ini. Jika ada soal ujian, jawab dengan tepat dan singkat.',
+                    imageBase64: currentImageBase64,
+                    mimeType: currentImageMime
+                });
+                // Reset gambar setelah dikirim
+                currentImageBase64 = null;
+                currentImageMime = null;
+                imgThumb.src = '';
+                imgPreview.style.display = 'none';
+                imgBtn.classList.remove('has-image');
+            } else {
+                response = await ipcRenderer.invoke('ai-chat', text);
+            }
             removeTyping();
             addMessage(response, false);
         } catch (e) {
